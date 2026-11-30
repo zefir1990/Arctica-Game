@@ -54,7 +54,7 @@ export class SceneController {
         if (physicsController instanceof SimplePhysicsController) {
             physicsController.simplePhysicsControllerDelegate = this;
         }
-        this.loadingPlaceholderTexture = this.textureLoader.load(Paths.texturePath("com.demensdeum.loading"));
+        this.loadingPlaceholderTexture = this.textureLoader.load(Paths.texturePath("space.demensdeum.loading"));
         this.scene = new THREE.Scene();
         this.camera = new THREE.PerspectiveCamera(75, this.windowWidth() / this.windowHeight(), 0.1, 1000);
         const cameraSceneObject = new SceneObject(Names.Camera, Names.Camera, "NONE", "NONE", this.camera, true, null, new Date().getTime());
@@ -863,7 +863,7 @@ export class SceneController {
             delete this.animationContainers[animationKey];
         }
     }
-    addBoxAt(name, x, y, z, textureName = "com.demensdeum.failback", size = 1.0, color = 0xFFFFFF, transparent = false, opacity = 1.0) {
+    addBoxAt(name, x, y, z, textureName = "space.demensdeum.failback", size = 1.0, color = 0xFFFFFF, transparent = false, opacity = 1.0) {
         debugPrint("addBoxAt: " + x + " " + y + " " + z);
         const texturePath = Paths.texturePath(textureName);
         const boxGeometry = new THREE.BoxGeometry(size, size, size);
@@ -991,7 +991,7 @@ export class SceneController {
             else {
                 debugger;
                 raiseCriticalError("Adding dummy box with name: " + name);
-                this.addBoxAt(name, x, y, z, "com.demensdeum.failback.texture.png", 1);
+                this.addBoxAt(name, x, y, z, "space.demensdeum.failback.texture.png", 1);
             }
             return this.sceneObject(name);
         }

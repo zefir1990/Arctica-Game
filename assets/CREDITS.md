@@ -1,12 +1,12 @@
 All resources were altered to make smaller size
 
-com.demensdeum.hero.model  
+space.demensdeum.hero.model  
 lizard walk (animated)  
 3D Model  
 vicente betoret ferrero  
 https://sketchfab.com/3d-models/lizard-walk-animated-842ca1b2a62a4f0caac33e280dc37ca9  
 
-com.demensdeum.eye.model  
+space.demensdeum.eye.model  
 Stylized creature character Low-poly 3D model  
 3D Model  
 inter_net  

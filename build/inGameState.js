@@ -160,7 +160,7 @@ export class InGameState {
     }
     addFireButton() {
         const projectileButton = document.createElement('div');
-        projectileButton.innerHTML = `<img onclick='document.__global_arctica_inGameState.fireProjectile()' src='${Paths.assetsDirectory}/com.demensdeum.arctica.attack.button.texture.png'/>`;
+        projectileButton.innerHTML = `<img onclick='document.__global_arctica_inGameState.fireProjectile()' src='${Paths.assetsDirectory}/space.demensdeum.arctica.attack.button.texture.png'/>`;
         projectileButton.style.color = "clear";
         projectileButton.style.backgroundColor = 'rgba(128, 128, 128, 0.0)';
         this.context.sceneController.addCssPlaneObject({
@@ -192,13 +192,13 @@ export class InGameState {
         this.mapController = new MapController();
         this.mapAdapter = new MapAdapter(this.context);
         this.context.sceneController.switchSkyboxIfNeeded({
-            name: "com.demensdeum.arctic.black",
+            name: "space.demensdeum.arctic.black",
             environmentOnly: false
         });
         const startHeroPosition = new GameVector3(0, 0, 0);
         this.context.sceneController.addModelAt({
             name: Names.Hero,
-            modelName: "com.demensdeum.arctica.hero",
+            modelName: "space.demensdeum.arctica.hero",
             position: startHeroPosition,
             rotation: new GameVector3(0, 0, 0),
             isMovable: true,
@@ -230,7 +230,7 @@ export class InGameState {
     preCacheApple() {
         this.context.sceneController.addModelAt({
             name: "apple",
-            modelName: "com.demensdeum.arctica.apple",
+            modelName: "space.demensdeum.arctica.apple",
             position: GameVector3.zeroBut({ y: -2 }),
             rotation: GameVector3.zero(),
             isMovable: true,

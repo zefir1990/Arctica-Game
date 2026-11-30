@@ -16,7 +16,7 @@ body {
     height: 100%;
     touch-action: none;
     overscroll-behavior: none;
-    background-image: url('./assets/com.demensdeum.main.background.texture.jpg');
+    background-image: url('./assets/space.demensdeum.main.background.texture.jpg');
     background-color: black;    
     margin: 0;
     overflow: hidden;

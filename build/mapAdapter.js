@@ -34,7 +34,7 @@ export class MapAdapter {
                     const cubeY = tile.isSolid ? 0 : -1;
                     this.context.sceneController.addModelAt({
                         name: cubeName,
-                        modelName: tile.isSolid ? "com.demensdeum.arctica.floor" : "com.demensdeum.arctica.wall",
+                        modelName: tile.isSolid ? "space.demensdeum.arctica.floor" : "space.demensdeum.arctica.wall",
                         position: new GameVector3(cursorX, cubeY, cursorY),
                         rotation: new GameVector3(0, 0, 0),
                         isMovable: true,
@@ -44,7 +44,7 @@ export class MapAdapter {
                         const teleportName = `teleport-${cubeName}`;
                         this.context.sceneController.addModelAt({
                             name: teleportName,
-                            modelName: "com.demensdeum.arctica.teleport",
+                            modelName: "space.demensdeum.arctica.teleport",
                             position: new GameVector3(cursorX, 0, cursorY),
                             rotation: new GameVector3(0, Utils.degreesToRadians(Utils.randomInt(360)), 0),
                             isMovable: true,
@@ -56,7 +56,7 @@ export class MapAdapter {
                         const appleName = `apple-${cubeName}`;
                         this.context.sceneController.addModelAt({
                             name: appleName,
-                            modelName: "com.demensdeum.arctica.apple",
+                            modelName: "space.demensdeum.arctica.apple",
                             position: new GameVector3(cursorX, 0, cursorY),
                             rotation: new GameVector3(0, Utils.degreesToRadians(Utils.randomInt(360)), 0),
                             isMovable: true,
@@ -72,7 +72,7 @@ export class MapAdapter {
                         const sharkName = `shark-${cubeName}`;
                         this.context.sceneController.addModelAt({
                             name: sharkName,
-                            modelName: "com.demensdeum.arctica.enemy",
+                            modelName: "space.demensdeum.arctica.enemy",
                             position: new GameVector3(cursorX, 0, cursorY),
                             rotation: new GameVector3(0, Utils.degreesToRadians(Utils.randomInt(360)), 0),
                             isMovable: true,

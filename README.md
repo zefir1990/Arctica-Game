@@ -121,7 +121,7 @@ Model and texture stems are referenced from code; the suffix and extension are a
 
 Current skyboxes:
 
-- `com.demensdeum.arctic.black`
+- `space.demensdeum.arctic.black`
 
 The company splash shows the root-level `CompanyLogo.jpg` with `object-fit: contain`, so it keeps its aspect ratio. The main menu shows the root-level `GameCover.jpg` fullscreen and does not use a skybox.
 
@@ -138,7 +138,7 @@ The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those fi
 
 ## Known issues
 
-- `InGameState` passes `com.demensdeum.failback.texture.png` to `addBoxAt`, while `addBoxAt` appends `.texture.jpg`. The default `com.demensdeum.failback` texture is the one actually used.
+- `InGameState` passes `space.demensdeum.failback.texture.png` to `addBoxAt`, while `addBoxAt` appends `.texture.jpg`. The default `space.demensdeum.failback` texture is the one actually used.
 - The version label in `index.html` contains a `<Version>` placeholder.
 
 ## Credits
