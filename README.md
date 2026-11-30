@@ -21,9 +21,8 @@ Collect apples, use them as projectiles against sharks, and find the teleporter 
 | Touch drag | Move the bear; a virtual joystick appears at the touch point |
 | Attack button | Fire an apple |
 | Double tap / double click | Fire an apple |
-| Play / Menu buttons | Navigate game states |
 
-The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay.
+The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay. The cover screen has no buttons; the game starts automatically after 6 seconds.
 
 ## Tech stack
 

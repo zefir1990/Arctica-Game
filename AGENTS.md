@@ -27,7 +27,7 @@ There is no automated test suite. After changes, verify the game in a browser an
 Useful checks:
 
 - The canvas fills the viewport and updates on window resize and orientation change.
-- The main menu renders the white cover skybox with a circular image and the PLAY button.
+- The main menu renders the white cover skybox with a circular image, has no buttons, and starts the game automatically after 6 seconds.
 - The circular cover stays fully visible after window resize and orientation change.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
@@ -93,6 +93,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple mode
 - Collision uses the hero footprint with `InGameState.heroCollisionHalfSize`.
 - Map generation never overwrites existing tiles, so rendered walls, apples, sharks, and teleports stay in sync with collision and pickup state.
 - Completing level 100 restarts the game at level 1 with the initial apple count; there is no end video.
+- The main menu has no play button and starts `InGameState` on its own timeout.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
 - iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press fires apples.
 
