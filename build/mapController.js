@@ -175,11 +175,11 @@ export class MapController {
         const startCursorY = centerCursor.y - Math.floor(roomSizeHeight * 0.5);
         for (var y = 0; y < roomSizeHeight; y++) {
             for (var x = 0; x < roomSizeWidth; x++) {
-                const cursorX = startCursorX + x;
-                const cursorY = startCursorY + y;
-                this.map.setFloor({
-                    position: new GameVector2D(cursorX, cursorY)
-                });
+                const position = new GameVector2D(startCursorX + x, startCursorY + y);
+                if (this.map.tileAt({ position: position }) != null) {
+                    continue;
+                }
+                this.map.setFloor({ position: position });
             }
         }
     }

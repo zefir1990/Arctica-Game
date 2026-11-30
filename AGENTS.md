@@ -89,6 +89,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple mode
 - The shadow camera uses a near plane of `0.01`; do not raise it without checking shadows near walls.
 - Map visibility is derived from the camera frustum, not a fixed region.
 - Collision uses the hero footprint with `InGameState.heroCollisionHalfSize`.
+- Map generation never overwrites existing tiles, so rendered walls, apples, sharks, and teleports stay in sync with collision and pickup state.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
 - iOS touch zoom and double-tap gestures are intentionally disabled.
 
