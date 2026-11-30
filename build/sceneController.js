@@ -345,20 +345,18 @@ export class SceneController {
             const animationContainer = this.animationContainers[animationContainerName];
             if (animationContainer.animationMixer) {
                 animationContainer.animationMixer.update(delta);
+                return;
             }
-            else {
-                const object = animationContainer.sceneObject;
-                const model = object.threeObject;
-                const animationMixer = new THREE.AnimationMixer(model);
-                const animation = object.animations.find((e) => { return e.name == animationContainer.animationName; });
-                if (animation == null) {
-                    //debugPrint(`No animation with name: ${animationContainer.animationName}`)
-                }
-                else {
-                    animationMixer.clipAction(animation).play();
-                    animationContainer.animationMixer = animationMixer;
-                }
+            const object = animationContainer.sceneObject;
+            const animation = object.animations.find((e) => { return e.name == animationContainer.animationName; });
+            if (animation == null) {
+                return;
             }
+            const animationMixer = new THREE.AnimationMixer(object.threeObject);
+            const action = animationMixer.clipAction(animation);
+            action.setLoop(THREE.LoopRepeat, Infinity);
+            action.play();
+            animationContainer.animationMixer = animationMixer;
         });
     }
     stickCssObjectToCamera(object) {
@@ -695,8 +693,16 @@ export class SceneController {
         this.physicsController.removeSceneObject(sceneObject);
         this.objectsPickerController.removeSceneObject(sceneObject);
         this.scene.remove(sceneObject.threeObject);
+        this.removeAnimationContainersForSceneObject(sceneObject);
         delete this.objects[name];
         delete this.objectsUUIDs[sceneObject.uuid];
+    }
+    removeAnimationContainersForSceneObject(sceneObject) {
+        Object.keys(this.animationContainers).forEach((animationContainerName) => {
+            if (this.animationContainers[animationContainerName].sceneObject == sceneObject) {
+                delete this.animationContainers[animationContainerName];
+            }
+        });
     }
     switchSkyboxIfNeeded(args) {
         if (this.currentSkyboxName == args.name) {
@@ -808,11 +814,13 @@ export class SceneController {
         const name = args.name;
         const animationName = args.animationName;
         const animationKey = `${name}_${animationName}`;
-        if (animationKey in this.animationContainers) {
+        const sceneObject = this.sceneObject(name);
+        const animationContainer = this.animationContainers[animationKey];
+        if (animationContainer != null && animationContainer.sceneObject == sceneObject) {
             debugPrint(`animation already playing: ${animationName}`);
             return;
         }
-        this.animationContainers[animationKey] = new AnimationContainer(this.sceneObject(name), animationName);
+        this.animationContainers[animationKey] = new AnimationContainer(sceneObject, animationName);
     }
     objectStopAnimation(args) {
         const name = args.name;
