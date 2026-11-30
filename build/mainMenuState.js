@@ -31,8 +31,8 @@ export class MainMenuState {
                 height: 2
             },
             position: GameVector3.zeroBut({
-                x: -0.4,
-                y: 3,
+                x: 0,
+                y: 0,
                 z: -5
             }),
             rotation: new GameVector3(0, 0, 0),
