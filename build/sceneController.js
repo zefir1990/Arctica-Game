@@ -893,25 +893,6 @@ export class SceneController {
         sceneObject.meshes.push(box);
         this.addSceneObject(sceneObject);
     }
-    addSphereAt(args) {
-        const geometry = new THREE.SphereGeometry(args.radius, 24, 16);
-        const material = new THREE.MeshStandardMaterial({
-            color: args.color,
-            roughness: 0.9,
-            metalness: 0.0
-        });
-        const sphere = new THREE.Mesh(geometry, material);
-        sphere.position.x = args.position.x;
-        sphere.position.y = args.position.y;
-        sphere.position.z = args.position.z;
-        if (this.shadowsEnabled) {
-            sphere.castShadow = true;
-            sphere.receiveShadow = true;
-        }
-        const sceneObject = new SceneObject(args.name, "Sphere", "NONE", "NONE", sphere, args.isMovable, null, new Date().getTime());
-        sceneObject.meshes.push(sphere);
-        this.addSceneObject(sceneObject);
-    }
     addPlaneAt(name, x, y, z, width, height, textureName, color = 0xFFFFFF, resetDepthBuffer = false, transparent = false, opacity = 1.0, receiveShadow = true) {
         debugPrint("addPlaneAt");
         const texturePath = Paths.texturePath(textureName);

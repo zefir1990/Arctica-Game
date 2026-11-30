@@ -2,15 +2,15 @@
 
 **Polar Bear's Subaquatic Odyssey** — a 3D browser game about a polar bear exploring procedurally generated underwater mazes.
 
-Throw snowballs at sharks and find the teleporter to descend through 100 levels. The game is built with plain JavaScript ES modules and Three.js. There is no build step: the browser loads the modules directly through an import map.
+Collect apples, use them as projectiles against sharks, and find the teleporter to descend through 100 levels. The game is built with plain JavaScript ES modules and Three.js. There is no build step: the browser loads the modules directly through an import map.
 
 ![GameCover](GameCover.jpg)
 
 ## Gameplay
 
 - Swim through a procedural maze of floor and wall tiles.
-- Snowballs are unlimited.
-- Each snowball hit has a 1 in 4 chance to remove the shark. Sharks also block movement.
+- Collect apples to increase your ammunition.
+- Fire apples to destroy sharks. Sharks also block movement.
 - Find the teleporter on each level to advance.
 - Finish level 100 to restart the game from level 1.
 - `music.mp3` loops continuously in the background.
@@ -22,8 +22,8 @@ Throw snowballs at sharks and find the teleporter to descend through 100 levels.
 | --- | --- |
 | Mouse drag | Move the bear; a virtual joystick appears at the press point |
 | Touch drag | Move the bear; a virtual joystick appears at the touch point |
-| Attack button | Throw a snowball |
-| Double tap / double click | Throw a snowball |
+| Attack button | Fire an apple |
+| Double tap / double click | Fire an apple |
 
 The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay. The cover screen shows `GameCover.jpg` fullscreen with no buttons; the game starts automatically after 6 seconds.
 
@@ -131,9 +131,9 @@ The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those fi
 - `build/three/` is intentionally trimmed to the addons the game imports. When adding a Three.js addon, copy it from the same Three.js version (`r162dev`) and keep its relative imports intact.
 - `build/runtime.js` defines a no-op `debugPrint`. Uncomment its `console.log` to enable logging.
 - The debug flag is read in `build/main.js` as `options.debugEnabled === "true"`. Pass options to `main(...)` if you need `Context` to print errors instead of showing alerts.
-- `InGameState` exposes itself as `document.__global_arctica_inGameState`; `fireSnowball()` and level state can be inspected from the browser console.
+- `InGameState` exposes itself as `document.__global_arctica_inGameState`; `fireApple()` and level state can be inspected from the browser console.
 - Localization keys are defined in `build/localizedStrings.js`.
-- Gameplay tuning values live in `build/inGameState.js` (`lastLevel`, `snowballSharkRemoveProbability`) and `build/options.js` (`roomSizeLimit`).
+- Gameplay tuning values live in `build/inGameState.js` (`lastLevel`, `applesCount`) and `build/options.js` (`roomSizeLimit`).
 
 ## Known issues
 
