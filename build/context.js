@@ -2,7 +2,7 @@ import { SceneController } from './sceneController.js';
 import { IdleState } from './idleState.js';
 import { GameData } from './gameData.js';
 import { Translator } from './translator.js';
-import { SoundPlayer } from './soundPlayer.js';
+import { BackgroundMusic } from './backgroundMusic.js';
 import { SimplePhysicsController } from './simplePhysicsController.js';
 import { GameSettings } from './gameSettings.js';
 import { debugPrint } from './runtime.js';
@@ -11,7 +11,7 @@ export class Context {
         this.isRunning = false;
         this.translator = new Translator();
         this.canvas = document.querySelector("canvas");
-        this.soundPlayer = new SoundPlayer(0.7);
+        this.backgroundMusic = new BackgroundMusic("./music.mp3", 0.7);
         this.debugEnabled = debugEnabled;
         this.gameData = new GameData();
         this.state = new IdleState("Idle State", this);

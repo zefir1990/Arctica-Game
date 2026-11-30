@@ -33,6 +33,7 @@ Useful checks:
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
 - Double click (mouse) and double tap (touch) throw a snowball.
+- Background music starts automatically or on the first pointer or key press, and loops without stopping.
 - The bear cannot pass through walls, sharks, or unknown tiles.
 - The point light never enters walls, the bear, or other objects.
 - Shadows remain visible near walls.
@@ -48,7 +49,8 @@ CompanyLogoState -> MainMenuState -> InGameState -> InGameState restarts at leve
 Key modules:
 
 - `build/main.js` starts the game and the animation loop.
-- `build/context.js` owns the canvas, scene controller, translator, and current state.
+- `build/context.js` owns the canvas, scene controller, background music, translator, and current state.
+- `build/backgroundMusic.js` loops `music.mp3` and resumes playback on the first pointer or key press if autoplay is blocked.
 - `build/sceneController.js` wraps Three.js renderers, models, lighting, shadows, CSS3D overlays, and camera-based visible tile bounds.
 - `build/mapController.js` owns the logical tile grid and procedural generation.
 - `build/mapAdapter.js` mirrors visible map tiles and entities into the 3D scene.
@@ -96,6 +98,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB
 - Completing level 100 restarts the game at level 1; there is no end video.
 - Snowballs are unlimited, and each shark hit removes the shark with a 25 percent chance.
 - The main menu has no skybox and no play button; it shows `GameCover.jpg` fullscreen and starts `InGameState` on its own timeout.
+- `music.mp3` loops forever through every state and starts on the first user gesture when autoplay is blocked.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
 - iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press throws snowballs.
 

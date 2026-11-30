@@ -11,6 +11,7 @@ Throw snowballs at sharks and find the teleporter to descend through 100 levels.
 - Each snowball hit has a 1 in 4 chance to remove the shark. Sharks also block movement.
 - Find the teleporter on each level to advance.
 - Finish level 100 to restart the game from level 1.
+- `music.mp3` loops continuously in the background.
 - The UI language is detected from the browser: `ru` locales use Russian, everything else uses English.
 
 ## Controls
@@ -62,6 +63,7 @@ Arctica-Game/
 ├── style.css                   Page, HUD, splash, and GUI styles
 ├── GameCover.jpg               Fullscreen main menu cover
 ├── CompanyLogo.jpg             Company splash logo
+├── music.mp3                   Looping background music
 ├── assets/                     Models, textures, skyboxes, credits
 │   ├── *.model.glb             Game models
 │   ├── *.texture.jpg           Texture atlases and UI images
@@ -91,7 +93,7 @@ CompanyLogoState
   ↺ level 1 after level 100
 ```
 
-- `Context` owns the canvas, renderer, scene controller, sound player, translator, and current state.
+- `Context` owns the canvas, renderer, scene controller, background music, translator, and current state.
 - `SceneController` wraps Three.js: renderers, camera, lights, models, animations, picking, and CSS3D objects.
 - `MapController` stores the logical tile grid and generates regions, rooms, sharks, and teleport paths.
 - `MapAdapter` mirrors the logical grid into 3D scene objects and removes tiles outside the visible region.
