@@ -4,7 +4,7 @@
 
 Collect apples, use them as projectiles against sharks, and find the teleporter to descend through 100 levels. The game is built with plain JavaScript ES modules and Three.js. There is no build step: the browser loads the modules directly through an import map.
 
-![GameCover](GameCover.jpg)
+[![GameCover](GameCover.jpg)](https://zefir1990.github.io/Arctica-Game/)
 
 ## Gameplay
 
