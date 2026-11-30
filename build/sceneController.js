@@ -819,15 +819,14 @@ export class SceneController {
         const context = canvas.getContext('2d');
         const center = size * 0.5;
         const circleRadius = size * this.coverCircleRadiusRatio();
-        const imageRadius = circleRadius * (1 - SceneController.coverCircleBorderRatio);
-        const sourceSize = Math.min(image.width, image.height);
+        const sourceSize = Math.min(image.width, image.height) * SceneController.coverImageCropRatio;
         const sourceX = (image.width - sourceSize) * 0.5;
         const sourceY = (image.height - sourceSize) * 0.5;
         context.save();
         context.beginPath();
-        context.arc(center, center, imageRadius, 0, Math.PI * 2, false);
+        context.arc(center, center, circleRadius, 0, Math.PI * 2, false);
         context.clip();
-        context.drawImage(image, sourceX, sourceY, sourceSize, sourceSize, center - imageRadius, center - imageRadius, imageRadius * 2, imageRadius * 2);
+        context.drawImage(image, sourceX, sourceY, sourceSize, sourceSize, center - circleRadius, center - circleRadius, circleRadius * 2, circleRadius * 2);
         context.restore();
         return canvas;
     }
@@ -1084,4 +1083,4 @@ SceneController.visionMargin = 1;
 SceneController.defaultVisionRadius = 4;
 SceneController.coverTextureSize = 1024;
 SceneController.coverCircleFillRatio = 0.9;
-SceneController.coverCircleBorderRatio = 0.07;
+SceneController.coverImageCropRatio = 0.56;

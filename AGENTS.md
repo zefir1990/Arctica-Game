@@ -78,7 +78,7 @@ Assets are resolved through `build/paths.js`:
 | Skybox face | `<name>.skybox.<face>.texture.jpg` |
 | Skybox environment | `<name>.skybox.environment.hdr` |
 
-The main menu uses `SceneController.setCoverSkybox` with `com.demensdeum.game.cover`. Every cube face is pure white, and the front face shows the cover image inside a centered circle with a white border. The circle radius adapts to the viewport aspect so it stays round and fully visible in portrait and landscape. In-game skyboxes still use their six face textures.
+The main menu uses `SceneController.setCoverSkybox` with `com.demensdeum.game.cover`. Every cube face is pure white, and the front face shows the cover artwork cropped to fill a centered circle, with white corners. The circle radius adapts to the viewport aspect so it stays round and fully visible in portrait and landscape. In-game skyboxes still use their six face textures.
 
 Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple model requires it.
 
