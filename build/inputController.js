@@ -14,9 +14,18 @@ export class InputController {
         window.addEventListener('pointermove', (e) => inputController.onPointerMove(e), true);
         window.addEventListener('pointerup', (e) => inputController.onPointerUp(e), true);
         window.addEventListener('pointercancel', (e) => inputController.onPointerUp(e), true);
+        window.addEventListener('blur', () => inputController.endInput());
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                inputController.endInput();
+            }
+        });
     }
     onPointerDown(event) {
         if (this.isPressed) {
+            return;
+        }
+        if (event.pointerType == 'mouse' && event.button != 0) {
             return;
         }
         if (this.isUserInterfaceTarget(event.target)) {
