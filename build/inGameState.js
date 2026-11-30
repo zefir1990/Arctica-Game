@@ -360,9 +360,8 @@ export class InGameState {
             const inputDiffY = inputEvent.value.y;
             if (inputEvent.name == GameInputMouseEventNames.MouseMove) {
                 const speedLimit = 0.02;
-                const ratio = 0.12;
-                const diffX = Math.max(-speedLimit, Math.min(speedLimit, inputDiffX * ratio));
-                const diffY = Math.max(-speedLimit, Math.min(speedLimit, inputDiffY * ratio));
+                const diffX = Math.max(-speedLimit, Math.min(speedLimit, inputDiffX));
+                const diffY = Math.max(-speedLimit, Math.min(speedLimit, inputDiffY));
                 const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
                 const targetPosition = heroPosition.clone();
                 const horizontalPosition = targetPosition.clone();

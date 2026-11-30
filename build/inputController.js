@@ -1,73 +1,88 @@
 import { GameInputMouseEvent } from "./gameInputMouseEvent.js";
 import { GameVector2D } from "./gameVector2D.js";
 import { GameInputMouseEventNames } from "./gameInputMouseEventNames.js";
-import { debugPrint } from "./runtime.js";
+import { VirtualJoystick } from "./virtualJoystick.js";
 export class InputController {
     constructor(canvas, delegate) {
-        this.isTouching = false;
-        this.touchStartX = 0;
-        this.touchStartY = 0;
-        this.currentTouchX = -1;
-        this.currentTouchY = -1;
+        this.isPressed = false;
+        this.isTouchInput = false;
+        this.mouseStartX = 0;
+        this.mouseStartY = 0;
+        this.mouseX = 0;
+        this.mouseY = 0;
         this.canvas = canvas;
         this.delegate = delegate;
+        this.joystick = new VirtualJoystick(180);
         const inputController = this;
         canvas.addEventListener('mousedown', (e) => inputController.onMouseDown(e));
-        canvas.addEventListener('mouseup', (e) => inputController.onMouseUp(e));
         canvas.addEventListener('mousemove', (e) => inputController.onMouseMove(e));
-        canvas.addEventListener('touchstart', (e) => inputController.onTouchStart(e), false);
-        canvas.addEventListener('touchend', (e) => inputController.onTouchEnd(e), false);
-        canvas.addEventListener('touchcancel', (e) => inputController.onTouchEnd(e), false);
-        canvas.addEventListener('touchmove', (e) => inputController.onTouchMove(e), false);
+        window.addEventListener('mouseup', (_) => inputController.onMouseUp());
+        canvas.addEventListener('touchstart', (e) => inputController.onTouchStart(e), { passive: false });
+        canvas.addEventListener('touchend', (e) => inputController.onTouchEnd(e), { passive: false });
+        canvas.addEventListener('touchcancel', (e) => inputController.onTouchEnd(e), { passive: false });
+        canvas.addEventListener('touchmove', (e) => inputController.onTouchMove(e), { passive: false });
     }
     onMouseDown(event) {
-        this.touchStartX = event.x;
-        this.touchStartY = event.y;
-        this.currentTouchX = this.touchStartX;
-        this.currentTouchY = this.touchStartY;
-        this.isTouching = true;
-    }
-    onMouseUp(_) {
-        this.isTouching = false;
-        this.touchStartX = 0;
-        this.touchStartY = 0;
+        this.endInput();
+        this.joystick.hide();
+        this.isPressed = true;
+        this.isTouchInput = false;
+        this.mouseStartX = event.clientX;
+        this.mouseStartY = event.clientY;
+        this.mouseX = event.clientX;
+        this.mouseY = event.clientY;
     }
     onMouseMove(event) {
-        this.currentTouchX = event.x;
-        this.currentTouchY = event.y;
+        if (this.isPressed == false || this.isTouchInput) {
+            return;
+        }
+        this.mouseX = event.clientX;
+        this.mouseY = event.clientY;
+    }
+    onMouseUp() {
+        if (this.isTouchInput) {
+            return;
+        }
+        this.endInput();
     }
     onTouchStart(event) {
-        if (event.touches.length == 1) {
-            this.isTouching = true;
-            this.touchStartX = event.touches[0].pageX;
-            this.touchStartY = event.touches[0].pageY;
+        if (event.touches.length != 1) {
+            return;
         }
-    }
-    onTouchEnd(_) {
-        this.isTouching = false;
-        this.touchStartX = 0;
-        this.touchStartY = 0;
+        event.preventDefault();
+        this.endInput();
+        const touch = event.touches[0];
+        this.isPressed = true;
+        this.isTouchInput = true;
+        this.joystick.showAt(touch.clientX, touch.clientY);
     }
     onTouchMove(event) {
-        if (event.touches.length == 1) {
-            debugPrint(`currentTouchX: ${this.currentTouchX} | currentTouchY: ${this.currentTouchY}`);
-            this.currentTouchX = event.touches[0].pageX;
-            this.currentTouchY = event.touches[0].pageY;
+        if (event.touches.length != 1 || this.isPressed == false || this.isTouchInput == false) {
+            return;
         }
+        event.preventDefault();
+        const touch = event.touches[0];
+        this.joystick.moveTo(touch.clientX, touch.clientY);
+    }
+    onTouchEnd(_) {
+        if (this.isTouchInput == false) {
+            return;
+        }
+        this.endInput();
+    }
+    endInput() {
+        this.isPressed = false;
+        this.isTouchInput = false;
+        this.joystick.hide();
     }
     step() {
-        if (this.isTouching) {
-            if (this.currentTouchX == -1 || this.currentTouchY == -1) {
-                return;
-            }
-            const xLimit = this.canvas.width;
-            const yLimit = this.canvas.height;
-            var xAspect = (this.currentTouchX - this.touchStartX) / xLimit;
-            xAspect = Math.min(xLimit, xAspect);
-            const yAspect = (this.currentTouchY - this.touchStartY) / yLimit;
+        if (this.isPressed) {
+            const value = this.isTouchInput
+                ? new GameVector2D(this.joystick.normalizedX, this.joystick.normalizedY)
+                : this.mouseInputValue();
             const mouseEvent = new GameInputMouseEvent({
                 name: GameInputMouseEventNames.MouseMove,
-                value: new GameVector2D(xAspect, yAspect)
+                value: value
             });
             this.delegate.inputControllerDidReceive(this, mouseEvent);
         }
@@ -79,4 +94,13 @@ export class InputController {
             this.delegate.inputControllerDidReceive(this, mouseEvent);
         }
     }
+    mouseInputValue() {
+        const width = this.canvas.clientWidth || this.canvas.width;
+        const height = this.canvas.clientHeight || this.canvas.height;
+        return new GameVector2D(
+            (this.mouseX - this.mouseStartX) / width * InputController.mouseSensitivity,
+            (this.mouseY - this.mouseStartY) / height * InputController.mouseSensitivity
+        );
+    }
 }
+InputController.mouseSensitivity = 0.12;

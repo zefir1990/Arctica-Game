@@ -18,7 +18,7 @@ Collect apples, use them as projectiles against sharks, and find the teleporter 
 | Input | Action |
 | --- | --- |
 | Mouse drag | Move the bear |
-| Touch drag | Move the bear |
+| Touch drag | Move the bear; a virtual joystick appears at the touch point |
 | Attack button | Fire an apple |
 | Play / Menu buttons | Navigate game states |
 
