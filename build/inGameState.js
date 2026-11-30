@@ -342,26 +342,27 @@ export class InGameState {
                 }
                 const movedX = targetPosition.x - heroPosition.x;
                 const movedZ = targetPosition.z - heroPosition.z;
-                if (movedX == 0 && movedZ == 0) {
-                    return;
+                if (movedX != 0 || movedZ != 0) {
+                    if (this.isMoveAnimationPlaying == false) {
+                        // this.context.sceneController.objectPlayAnimation(
+                        //     {
+                        //         name: Names.Hero,
+                        //         animationName: "walk"
+                        //     }
+                        // )
+                    }
+                    this.context.sceneController.moveObject({
+                        name: Names.Hero,
+                        position: targetPosition
+                    });
                 }
-                if (this.isMoveAnimationPlaying == false) {
-                    // this.context.sceneController.objectPlayAnimation(
-                    //     {
-                    //         name: Names.Hero,
-                    //         animationName: "walk"
-                    //     }
-                    // )
+                if (inputDiffX != 0 || inputDiffY != 0) {
+                    const rotationY = Math.atan2(inputDiffX, inputDiffY);
+                    this.context.sceneController.rotateObject({
+                        name: Names.Hero,
+                        rotation: new GameVector3(0, Utils.degreesToRadians(180) + rotationY, 0)
+                    });
                 }
-                this.context.sceneController.moveObject({
-                    name: Names.Hero,
-                    position: targetPosition
-                });
-                const rotationY = Math.atan2(movedX, movedZ);
-                this.context.sceneController.rotateObject({
-                    name: Names.Hero,
-                    rotation: new GameVector3(0, Utils.degreesToRadians(180) + rotationY, 0)
-                });
             }
             else if (inputEvent.name == GameInputMouseEventNames.MouseUp) {
                 this.isMoveAnimationPlaying = false;
