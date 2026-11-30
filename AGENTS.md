@@ -28,8 +28,8 @@ Useful checks:
 
 - The canvas fills the viewport and updates on window resize and orientation change.
 - The main menu renders the cover skybox and PLAY button.
-- Mouse drag moves the bear without a joystick.
-- Touch drag shows the joystick only while touching and moves the bear.
+- Mouse drag shows the joystick and moves the bear.
+- Touch drag shows the joystick and moves the bear.
 - The bear cannot pass through walls, sharks, or unknown tiles.
 - The point light never enters walls, the bear, or other objects.
 - Shadows remain visible near walls.
@@ -84,7 +84,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple mode
 
 - Do not reintroduce dat.GUI or Eruda.
 - The renderer uses `visualViewport` dimensions and listens for `resize`, `orientationchange`, and `visualViewport.resize`.
-- The virtual joystick must be visible only for touch input, never for mouse input.
+- The virtual joystick is visible while a primary pointer (mouse, touch, or pen) is pressed in the game area and hidden otherwise.
 - The point light must remain outside solid tiles, entity tiles, the bear, and other scene objects.
 - The shadow camera uses a near plane of `0.01`; do not raise it without checking shadows near walls.
 - Map visibility is derived from the camera frustum, not a fixed region.
