@@ -9,9 +9,8 @@ export class MainMenuState {
         this.context = context;
     }
     initialize() {
-        this.context.sceneController.switchSkyboxIfNeeded({
-            name: "com.demensdeum.game.cover",
-            environmentOnly: false
+        this.context.sceneController.setCoverSkybox({
+            name: "com.demensdeum.game.cover"
         });
         const self = this;
         const playButtonDiv = document.createElement('div');

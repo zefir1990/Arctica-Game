@@ -42,6 +42,9 @@ export class SceneController {
         this.shadowsEnabled = true;
         this.cssObjects3D = {};
         this.renderers = [];
+        this.coverSkyboxName = null;
+        this.coverImage = null;
+        this.coverTexture = null;
         this.physicsEnabled = physicsEnabled;
         this.gameSettings = gameSettings;
         this.flyMode = flyMode;
@@ -119,6 +122,7 @@ export class SceneController {
         if (this.highQuality) {
             this.renderer.setPixelRatio(window.devicePixelRatio);
         }
+        this.updateCoverSkyboxTexture();
     }
     lockOrbitControls() {
         this.debugControls.maxPolarAngle = Math.PI / 2 - Utils.degreesToRadians(50);
@@ -760,6 +764,73 @@ export class SceneController {
         });
         this.currentSkyboxName = args.name;
     }
+    setCoverSkybox(args) {
+        const name = args.name;
+        this.coverSkyboxName = name;
+        this.coverImage = null;
+        this.coverTexture = this.whiteCubeTexture();
+        this.scene.background = this.coverTexture;
+        this.scene.environment = null;
+        this.currentSkyboxName = name;
+        const imagePath = `${Paths.assetsDirectory}/${Paths.skyboxFrontTexturePath(name)}${Paths.textureSuffix}${Paths.textureExtension}`;
+        new THREE.ImageLoader().load(imagePath, (image) => {
+            if (this.coverSkyboxName != name) {
+                return;
+            }
+            this.coverImage = image;
+            this.updateCoverSkyboxTexture();
+        });
+    }
+    updateCoverSkyboxTexture() {
+        if (this.coverTexture == null ||
+            this.coverImage == null ||
+            this.currentSkyboxName != this.coverSkyboxName) {
+            return;
+        }
+        this.coverTexture.images[5] = this.coverCircleCanvas(this.coverImage);
+        this.coverTexture.needsUpdate = true;
+    }
+    coverCircleRadiusRatio() {
+        const verticalHalfAngle = Utils.degreesToRadians(this.camera.fov * 0.5);
+        const horizontalHalfAngle = Math.atan(Math.tan(verticalHalfAngle) * this.camera.aspect);
+        const limitingHalfAngle = Math.min(verticalHalfAngle, horizontalHalfAngle);
+        const maximumRadiusRatio = Math.tan(limitingHalfAngle) * 0.5;
+        return maximumRadiusRatio * SceneController.coverCircleFillRatio;
+    }
+    whiteCubeTexture() {
+        const whiteCanvas = this.whiteCanvas(SceneController.coverTextureSize);
+        const texture = new THREE.CubeTexture([whiteCanvas, whiteCanvas, whiteCanvas, whiteCanvas, whiteCanvas, whiteCanvas]);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.needsUpdate = true;
+        return texture;
+    }
+    whiteCanvas(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, size, size);
+        return canvas;
+    }
+    coverCircleCanvas(image) {
+        const size = SceneController.coverTextureSize;
+        const canvas = this.whiteCanvas(size);
+        const context = canvas.getContext('2d');
+        const center = size * 0.5;
+        const circleRadius = size * this.coverCircleRadiusRatio();
+        const imageRadius = circleRadius * (1 - SceneController.coverCircleBorderRatio);
+        const sourceSize = Math.min(image.width, image.height);
+        const sourceX = (image.width - sourceSize) * 0.5;
+        const sourceY = (image.height - sourceSize) * 0.5;
+        context.save();
+        context.beginPath();
+        context.arc(center, center, imageRadius, 0, Math.PI * 2, false);
+        context.clip();
+        context.drawImage(image, sourceX, sourceY, sourceSize, sourceSize, center - imageRadius, center - imageRadius, imageRadius * 2, imageRadius * 2);
+        context.restore();
+        return canvas;
+    }
     setBackgroundColor(red, green, blue) {
         this.scene.background = new THREE.Color(red, green, blue);
     }
@@ -1011,3 +1082,6 @@ SceneController.roadSegmentSize = 2;
 SceneController.skyboxPositionDiff = 0.5;
 SceneController.visionMargin = 1;
 SceneController.defaultVisionRadius = 4;
+SceneController.coverTextureSize = 1024;
+SceneController.coverCircleFillRatio = 0.9;
+SceneController.coverCircleBorderRatio = 0.07;

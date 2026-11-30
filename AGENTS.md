@@ -27,7 +27,8 @@ There is no automated test suite. After changes, verify the game in a browser an
 Useful checks:
 
 - The canvas fills the viewport and updates on window resize and orientation change.
-- The main menu renders the cover skybox and PLAY button.
+- The main menu renders the white cover skybox with a circular image and the PLAY button.
+- The circular cover stays fully visible after window resize and orientation change.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
 - Double click (mouse) and double tap (touch) fire an apple.
@@ -77,7 +78,7 @@ Assets are resolved through `build/paths.js`:
 | Skybox face | `<name>.skybox.<face>.texture.jpg` |
 | Skybox environment | `<name>.skybox.environment.hdr` |
 
-The main menu uses `com.demensdeum.game.cover`. The front face contains the centered cover image and the remaining faces use its blurred background.
+The main menu uses `SceneController.setCoverSkybox` with `com.demensdeum.game.cover`. Every cube face is pure white, and the front face shows the cover image inside a centered circle with a white border. The circle radius adapts to the viewport aspect so it stays round and fully visible in portrait and landscape. In-game skyboxes still use their six face textures.
 
 Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple model requires it.
 
