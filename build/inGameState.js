@@ -220,18 +220,43 @@ export class InGameState {
         });
     }
     moveLight() {
-        let lightPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
-        lightPosition.y += 1;
+        const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero);
         const heroRotation = this.context.sceneController.sceneObjectRotation(Names.Hero).clone();
         heroRotation.y += Utils.degreesToRadians(180);
-        const diffX = Math.sin(heroRotation.y);
-        const diffY = Math.cos(heroRotation.y);
-        const ratio = 0.5;
-        const newX = lightPosition.x + diffX * ratio;
-        const newY = lightPosition.z + diffY * ratio;
-        lightPosition.x = newX;
-        lightPosition.z = newY;
+        const directionX = Math.sin(heroRotation.y);
+        const directionZ = Math.cos(heroRotation.y);
+        const offset = this.lightOffset({
+            origin: heroPosition,
+            directionX: directionX,
+            directionZ: directionZ
+        });
+        const lightPosition = new GameVector3(
+            heroPosition.x + directionX * offset,
+            heroPosition.y + InGameState.lightHeight,
+            heroPosition.z + directionZ * offset
+        );
         this.context.sceneController.moveLight({ position: lightPosition });
+    }
+    lightOffset(args) {
+        const { origin, directionX, directionZ } = args;
+        const stepCount = Math.floor(InGameState.maximumLightOffset / InGameState.lightOffsetStep);
+        let safeOffset = 0;
+        for (let stepIndex = 1; stepIndex <= stepCount; stepIndex += 1) {
+            const offset = stepIndex * InGameState.lightOffsetStep;
+            const x = origin.x + directionX * offset;
+            const z = origin.z + directionZ * offset;
+            if (!this.isLightPositionClear({ x, z })) {
+                return Math.max(0, safeOffset - InGameState.lightClearance);
+            }
+            safeOffset = offset;
+        }
+        return safeOffset;
+    }
+    isLightPositionClear(args) {
+        const tileX = Math.floor(args.x + 0.5);
+        const tileY = Math.floor(args.z + 0.5);
+        const tile = this.mapController.map.tileAt({ position: new GameVector2D(tileX, tileY) });
+        return tile != null && !tile.isSolid && !tile.isShark();
     }
     moveCamera() {
         const debugCamera = false;
@@ -392,3 +417,7 @@ export class InGameState {
     }
 }
 InGameState.heroCollisionHalfSize = 0.2;
+InGameState.lightHeight = 1;
+InGameState.maximumLightOffset = 0.5;
+InGameState.lightOffsetStep = 0.01;
+InGameState.lightClearance = 0.05;
