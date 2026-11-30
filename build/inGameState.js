@@ -10,6 +10,7 @@ import { GameInputMouseEventNames } from "./gameInputMouseEventNames.js";
 import { MapController } from "./mapController.js";
 import { MapAdapter } from "./mapAdapter.js";
 import { GameVector2D } from "./gameVector2D.js";
+import { GameMapTileEntity } from "./gameMapTileEntity.js";
 import { Paths } from "./paths.js";
 import { EndVideoState } from "./endVideoState.js";
 //import { float } from "./types.js"
@@ -256,7 +257,7 @@ export class InGameState {
         const tileX = Math.floor(args.x + 0.5);
         const tileY = Math.floor(args.z + 0.5);
         const tile = this.mapController.map.tileAt({ position: new GameVector2D(tileX, tileY) });
-        return tile != null && !tile.isSolid && !tile.isShark();
+        return tile != null && !tile.isSolid && tile.entity == GameMapTileEntity.None;
     }
     moveCamera() {
         const debugCamera = false;
@@ -417,7 +418,7 @@ export class InGameState {
     }
 }
 InGameState.heroCollisionHalfSize = 0.2;
-InGameState.lightHeight = 1;
+InGameState.lightHeight = 1.1;
 InGameState.maximumLightOffset = 0.5;
 InGameState.lightOffsetStep = 0.01;
 InGameState.lightClearance = 0.05;
