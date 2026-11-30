@@ -10,6 +10,7 @@ export class InputController {
         this.mouseStartY = 0;
         this.mouseX = 0;
         this.mouseY = 0;
+        this.lastTouchEndTime = 0;
         this.canvas = canvas;
         this.delegate = delegate;
         this.joystick = new VirtualJoystick(180);
@@ -23,6 +24,9 @@ export class InputController {
         canvas.addEventListener('touchmove', (e) => inputController.onTouchMove(e), { passive: false });
     }
     onMouseDown(event) {
+        if (this.isTouchInput || Date.now() - this.lastTouchEndTime < 500) {
+            return;
+        }
         this.endInput();
         this.joystick.hide();
         this.isPressed = true;
@@ -68,6 +72,7 @@ export class InputController {
         if (this.isTouchInput == false) {
             return;
         }
+        this.lastTouchEndTime = Date.now();
         this.endInput();
     }
     endInput() {

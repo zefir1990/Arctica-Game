@@ -20,13 +20,13 @@ export class VirtualJoystick {
         this.canvas.style.display = "none";
         this.canvas.style.width = `${this.size}px`;
         this.canvas.style.height = `${this.size}px`;
-        this.canvas.style.background = "rgba(0, 0, 0, 0.2)";
+        this.canvas.style.background = "rgba(0, 0, 0, 0.4)";
         this.canvas.style.borderRadius = "50%";
-        this.canvas.style.opacity = "0.9";
+        this.canvas.style.opacity = "0.95";
         this.canvas.style.pointerEvents = "none";
         this.canvas.style.touchAction = "none";
         this.canvas.style.userSelect = "none";
-        this.canvas.style.zIndex = "9999";
+        this.canvas.style.zIndex = "100000";
         const pixelRatio = window.devicePixelRatio || 1;
         this.canvas.width = Math.round(this.size * pixelRatio);
         this.canvas.height = Math.round(this.size * pixelRatio);
@@ -77,20 +77,20 @@ export class VirtualJoystick {
         context.globalAlpha = 0.9;
         context.beginPath();
         context.arc(this.center.x, this.center.y, this.radius, 0, Math.PI * 2, false);
-        context.fillStyle = "rgba(255, 255, 255, 0.1)";
+        context.fillStyle = "rgba(255, 255, 255, 0.16)";
         context.fill();
-        context.lineWidth = 2;
-        context.strokeStyle = "rgba(255, 255, 255, 0.3)";
+        context.lineWidth = 3;
+        context.strokeStyle = "rgba(255, 255, 255, 0.65)";
         context.stroke();
         const handleX = this.center.x + this.handleOffsetX;
         const handleY = this.center.y + this.handleOffsetY;
-        const handleOpacity = this.isDragging ? 1.0 : 0.3;
+        const handleOpacity = this.isDragging ? 1.0 : 0.4;
         context.beginPath();
         context.arc(handleX, handleY, this.handleRadius, 0, Math.PI * 2, false);
-        context.fillStyle = `rgba(243, 243, 243, ${handleOpacity})`;
+        context.fillStyle = `rgba(255, 255, 255, ${handleOpacity})`;
         if (this.isDragging) {
-            context.shadowColor = "rgba(230, 230, 230, 0.7)";
-            context.shadowBlur = 15;
+            context.shadowColor = "rgba(255, 255, 255, 0.9)";
+            context.shadowBlur = 18;
         }
         else {
             context.shadowColor = "rgba(0, 0, 0, 0.5)";

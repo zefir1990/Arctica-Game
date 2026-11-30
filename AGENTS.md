@@ -1,0 +1,116 @@
+# AGENTS.md
+
+## Project
+
+Arctica Game is a static 3D browser game built with vanilla JavaScript, native ES modules, and a trimmed Three.js distribution. There is no package manager, bundler, transpiler, or build step.
+
+The entry point is `index.html`, which loads `build/main.js` through an import map.
+
+## Running And Verification
+
+Serve the project over HTTP from the repository root:
+
+```bash
+python -m http.server 8080
+```
+
+or
+
+```bash
+npx http-server . -p 8080
+```
+
+Open <http://localhost:8080/>.
+
+There is no automated test suite. After changes, verify the game in a browser and inspect the console. The known 404s for the missing GUI button SVGs and favicon are pre-existing.
+
+Useful checks:
+
+- The canvas fills the viewport and updates on window resize and orientation change.
+- The main menu renders the cover skybox and PLAY button.
+- Mouse drag moves the bear without a joystick.
+- Touch drag shows the joystick only while touching and moves the bear.
+- The bear cannot pass through walls, sharks, or unknown tiles.
+- The point light never enters walls, the bear, or other objects.
+- Shadows remain visible near walls.
+
+## Architecture
+
+The game uses a small state machine:
+
+```text
+CompanyLogoState -> MainMenuState -> InGameState -> EndVideoState -> MainMenuState
+```
+
+Key modules:
+
+- `build/main.js` starts the game and the animation loop.
+- `build/context.js` owns the canvas, scene controller, translator, and current state.
+- `build/sceneController.js` wraps Three.js renderers, models, lighting, shadows, CSS3D overlays, and camera-based visible tile bounds.
+- `build/mapController.js` owns the logical tile grid and procedural generation.
+- `build/mapAdapter.js` mirrors visible map tiles and entities into the 3D scene.
+- `build/inputController.js` handles mouse and touch input.
+- `build/virtualJoystick.js` renders the touch-only virtual joystick.
+- `build/inGameState.js` contains gameplay rules, movement, lighting, and level transitions.
+- `build/paths.js` defines asset naming and extensions.
+
+## Conventions
+
+- Use vanilla JavaScript ES modules and browser-native APIs.
+- Do not add dependencies unless explicitly requested.
+- Do not add code comments. Use self-documenting names and small methods.
+- Prefer clean code, single responsibility, decomposition, DRY, and established design patterns.
+- Use full variable and method names.
+- Keep `README.md` accurate when changing architecture, controls, assets, or setup.
+- Keep changes consistent with the existing generated JavaScript style.
+- Do not edit vendored Three.js modules unless the task requires it.
+
+## Assets
+
+Assets are resolved through `build/paths.js`:
+
+| Kind | Convention |
+| --- | --- |
+| Model | `<name>.model.glb` |
+| Texture | `<name>.texture.jpg` |
+| Skybox face | `<name>.skybox.<face>.texture.jpg` |
+| Skybox environment | `<name>.skybox.environment.hdr` |
+
+The main menu uses `com.demensdeum.game.cover`. The front face contains the centered cover image and the remaining faces use its blurred background.
+
+Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple model requires it.
+
+## Important Invariants
+
+- Do not reintroduce dat.GUI or Eruda.
+- The renderer uses `visualViewport` dimensions and listens for `resize`, `orientationchange`, and `visualViewport.resize`.
+- The virtual joystick must be visible only for touch input, never for mouse input.
+- The point light must remain outside solid tiles, entity tiles, the bear, and other scene objects.
+- The shadow camera uses a near plane of `0.01`; do not raise it without checking shadows near walls.
+- Map visibility is derived from the camera frustum, not a fixed region.
+- Collision uses the hero footprint with `InGameState.heroCollisionHalfSize`.
+- `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
+- iOS touch zoom and double-tap gestures are intentionally disabled.
+
+## Git And Deployment
+
+Git is installed at `C:\git\cmd\git.exe` and is not on PATH.
+
+When asked to commit and push:
+
+```powershell
+C:\git\cmd\git.exe add -A
+C:\git\cmd\git.exe commit -m "Short descriptive message"
+C:\git\cmd\git.exe push origin main
+```
+
+When asked to deploy to GitHub Pages, fast-forward `gh-pages` to `main`:
+
+```powershell
+C:\git\cmd\git.exe checkout gh-pages
+C:\git\cmd\git.exe merge --ff-only main
+C:\git\cmd\git.exe push origin gh-pages
+C:\git\cmd\git.exe checkout main
+```
+
+The deployed site is <https://zefir1990.github.io/Arctica-Game/>.
