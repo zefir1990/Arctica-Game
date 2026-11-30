@@ -8,7 +8,6 @@ import { Utils } from "./utils.js";
 export class MapAdapter {
     constructor(context) {
         this.addedTilesNames = new Set();
-        this.apples = new Set();
         this.teleports = new Set();
         this.sharks = new Set();
         this.context = context;
@@ -52,22 +51,6 @@ export class MapAdapter {
                         });
                         this.teleports.add(teleportName);
                     }
-                    else if (tile.entity == GameMapTileEntity.Apple) {
-                        const appleName = `apple-${cubeName}`;
-                        this.context.sceneController.addModelAt({
-                            name: appleName,
-                            modelName: "com.demensdeum.arctica.apple",
-                            position: new GameVector3(cursorX, 0, cursorY),
-                            rotation: new GameVector3(0, Utils.degreesToRadians(Utils.randomInt(360)), 0),
-                            isMovable: true,
-                            controls: new DecorControls("cube", new SceneObjectCommandIdle("idle", 0), this.context.sceneController, this.context.sceneController, this.context.sceneController),
-                        });
-                        this.context.sceneController.objectPlayAnimation({
-                            name: appleName,
-                            animationName: "rotation"
-                        });
-                        this.apples.add(appleName);
-                    }
                     else if (tile.entity == GameMapTileEntity.Shark) {
                         const sharkName = `shark-${cubeName}`;
                         this.context.sceneController.addModelAt({
@@ -92,14 +75,6 @@ export class MapAdapter {
             name: x
         }));
     }
-    removeApple(args) {
-        const cursor = args.cursor;
-        const appleName = `apple-cube-${cursor.x}-${cursor.y}`;
-        if (this.apples.has(appleName)) {
-            this.context.sceneController.removeSceneObjectWithName(appleName);
-            this.apples.delete(appleName);
-        }
-    }
     removeShark(args) {
         const cursor = args.cursor;
         const sharkName = `shark-cube-${cursor.x}-${cursor.y}`;
@@ -112,11 +87,6 @@ export class MapAdapter {
         const name = args.name;
         this.context.sceneController.removeSceneObjectWithName(args.name);
         this.addedTilesNames.delete(args.name);
-        const appleName = `apple-${name}`;
-        if (this.apples.has(appleName)) {
-            this.context.sceneController.removeSceneObjectWithName(appleName);
-            this.apples.delete(appleName);
-        }
         const teleportName = `teleport-${name}`;
         if (this.teleports.has(teleportName)) {
             this.context.sceneController.removeSceneObjectWithName(teleportName);

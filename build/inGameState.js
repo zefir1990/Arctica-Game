@@ -16,14 +16,13 @@ import { Paths } from "./paths.js";
 export class InGameState {
     constructor(name, canvas, context) {
         this.projectileRotation = GameVector3.zero();
-        //private projectileDistance: float = 0
+        this.projectileDistance = 0;
         this.isMoveAnimationPlaying = false;
         this.mapController = new MapController();
         this.previousHeroPosition = new GameVector2D(0, 0);
         this.previousVisionBounds = null;
         this.levelCount = 1;
         this.lastLevel = 100;
-        this.applesCount = InGameState.initialApplesCount;
         this.name = name;
         this.context = context;
         this.canvas = canvas;
@@ -40,24 +39,21 @@ export class InGameState {
         this.context.sceneController.addLight();
         this.initializeLevel();
     }
-    fireApple() {
+    fireSnowball() {
         if (this.projectile) {
             return;
         }
-        if (this.applesCount < 1) {
-            return;
-        }
-        this.projectile = "apple";
+        this.projectile = "snowball";
+        this.projectileDistance = 0;
         const projectile = this.projectile;
         const startPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
-        startPosition.y -= 0.3;
+        startPosition.y += InGameState.snowballHeight;
         this.context.sceneController.moveObject({
             name: projectile,
             position: startPosition
         });
         this.projectileRotation = this.context.sceneController.sceneObjectRotation(Names.Hero).clone();
         this.projectileRotation.y += Utils.degreesToRadians(180);
-        this.applesCount -= 1;
         this.moveProjectile();
     }
     moveProjectile() {
@@ -71,21 +67,16 @@ export class InGameState {
         const ratio = 0.06;
         const position = this.context.sceneController.sceneObjectPosition(projectile).clone();
         position.x += diffX * ratio;
-        position.y -= 0.01;
         position.z += diffY * ratio;
         this.context.sceneController.moveObject({
             name: projectile,
             position: position
         });
-        if (position.y <= -0.7) {
+        this.projectileDistance += ratio;
+        if (this.projectileDistance >= InGameState.snowballMaximumDistance) {
             this.hideProjectile();
             return;
         }
-        // this.projectileDistance += ratio * (Math.abs(diffX) + Math.abs(diffY))
-        // if (this.projectileDistance >= 4) {
-        //     this.hideProjectile()
-        //     return
-        // }
         const checkPositionX = Math.floor(position.x + 0.5);
         const checkPositionY = Math.floor(position.z + 0.5);
         const checkPosition = new GameVector2D(checkPositionX, checkPositionY);
@@ -93,20 +84,21 @@ export class InGameState {
             this.mapController.isSolid({ position: checkPosition })) {
             this.hideProjectile();
         }
-        else if (this.mapController.isKnownTile({ position: checkPosition }) &&
-            this.mapController.isShark({ position: checkPosition })) {
-            this.mapController.removeShark({ cursor: checkPosition });
-            this.mapAdapter.removeShark({ cursor: checkPosition });
+        else if (this.mapController.isShark({ position: checkPosition })) {
+            if (Utils.randomFloat(1) < InGameState.snowballSharkRemoveProbability) {
+                this.mapController.removeShark({ cursor: checkPosition });
+                this.mapAdapter.removeShark({ cursor: checkPosition });
+            }
             this.hideProjectile();
         }
     }
     hideProjectile() {
         this.projectile = null;
-        //this.projectileDistance = 0
-        const position = this.context.sceneController.sceneObjectPosition("apple");
+        this.projectileDistance = 0;
+        const position = this.context.sceneController.sceneObjectPosition("snowball");
         position.y = -2;
         this.context.sceneController.moveObject({
-            name: "apple",
+            name: "snowball",
             position: position
         });
     }
@@ -142,11 +134,11 @@ export class InGameState {
         if (!this.hud) {
             return;
         }
-        this.hud.innerHTML = `Уровень ${this.levelCount}/${this.lastLevel}<br>Яблок: ${this.applesCount}`;
+        this.hud.innerHTML = `Уровень ${this.levelCount}/${this.lastLevel}`;
     }
     addFireButton() {
         const projectileButton = document.createElement('div');
-        projectileButton.innerHTML = `<img onclick='document.__global_arctica_inGameState.fireApple()' src='${Paths.assetsDirectory}/com.demensdeum.arctica.attack.button.texture.png'/>`;
+        projectileButton.innerHTML = `<img onclick='document.__global_arctica_inGameState.fireSnowball()' src='${Paths.assetsDirectory}/com.demensdeum.arctica.attack.button.texture.png'/>`;
         projectileButton.style.color = "clear";
         projectileButton.style.backgroundColor = 'rgba(128, 128, 128, 0.0)';
         this.context.sceneController.addCssPlaneObject({
@@ -209,17 +201,16 @@ export class InGameState {
         this.previousVisionBounds = bounds;
         this.adaptMap(bounds);
         this.addFireButton();
-        this.preCacheApple();
+        this.preCacheSnowball();
         this.addHud();
     }
-    preCacheApple() {
-        this.context.sceneController.addModelAt({
-            name: "apple",
-            modelName: "com.demensdeum.arctica.apple",
-            position: GameVector3.zeroBut({ y: -2 }),
-            rotation: GameVector3.zero(),
+    preCacheSnowball() {
+        this.context.sceneController.addSphereAt({
+            name: "snowball",
+            radius: InGameState.snowballRadius,
+            color: 0xffffff,
             isMovable: true,
-            controls: new DecorControls(Names.Hero, new SceneObjectCommandIdle("idle", 0), this.context.sceneController, this.context.sceneController, this.context.sceneController)
+            position: GameVector3.zeroBut({ y: -2 })
         });
     }
     moveLight() {
@@ -292,20 +283,6 @@ export class InGameState {
             if (this.checkTeleportEnter()) {
                 return;
             }
-            this.takeAppleIfNeeded();
-        }
-    }
-    takeAppleIfNeeded() {
-        const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero);
-        {
-            const x = Math.floor(heroPosition.x + 0.5);
-            const y = Math.floor(heroPosition.z + 0.5);
-            if (this.mapController.isApple({ position: new GameVector2D(x, y) })) {
-                this.applesCount += 1;
-                this.mapController.removeApple({ cursor: new GameVector2D(x, y) });
-                this.mapAdapter.removeApple({ cursor: new GameVector2D(x, y) });
-                return;
-            }
         }
     }
     checkTeleportEnter() {
@@ -316,7 +293,6 @@ export class InGameState {
             this.levelCount += 1;
             if (this.levelCount > this.lastLevel) {
                 this.levelCount = 1;
-                this.applesCount = InGameState.initialApplesCount;
             }
             this.initializeLevel();
             return true;
@@ -353,7 +329,7 @@ export class InGameState {
         });
     }
     inputControllerDidRequestFire(_) {
-        this.fireApple();
+        this.fireSnowball();
     }
     inputControllerDidReceive(_, inputEvent) {
         if (inputEvent instanceof GameInputMouseEvent) {
@@ -417,7 +393,10 @@ export class InGameState {
         });
     }
 }
-InGameState.initialApplesCount = 20;
+InGameState.snowballRadius = 0.15;
+InGameState.snowballHeight = 0.25;
+InGameState.snowballMaximumDistance = 4;
+InGameState.snowballSharkRemoveProbability = 0.25;
 InGameState.heroCollisionHalfSize = 0.2;
 InGameState.lightHeight = 1.1;
 InGameState.maximumLightOffset = 0.5;

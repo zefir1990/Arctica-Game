@@ -38,8 +38,8 @@ export class MapController {
                             this.map.setFloor({
                                 position: new GameVector2D(x, y)
                             });
-                            if (Utils.randomInt(10) == 0) {
-                                this.putRandomEntity({ cursor: new GameVector2D(x, y) });
+                            if (Utils.randomInt(20) == 0) {
+                                this.map.setShark({ position: new GameVector2D(x, y) });
                             }
                         }
                     }
@@ -85,26 +85,8 @@ export class MapController {
         }
         return tile.isSolid;
     }
-    isApple(args) {
-        const tile = this.map.tileAt({ position: args.position });
-        if (tile == null) {
-            debugger;
-        }
-        return tile.isApple();
-    }
-    removeApple(args) {
-        this.map.setFloor({ position: args.cursor });
-    }
     removeShark(args) {
         this.map.setFloor({ position: args.cursor });
-    }
-    putRandomEntity(args) {
-        if (Utils.randomBool()) {
-            this.map.setApple({ position: args.cursor.clone() });
-        }
-        else {
-            this.map.setShark({ position: args.cursor.clone() });
-        }
     }
     putTeleportRandomly(args) {
         const startCursor = args.startCursor;

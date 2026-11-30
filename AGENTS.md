@@ -31,7 +31,7 @@ Useful checks:
 - The circular cover stays fully visible after window resize and orientation change.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
-- Double click (mouse) and double tap (touch) fire an apple.
+- Double click (mouse) and double tap (touch) throw a snowball.
 - The bear cannot pass through walls, sharks, or unknown tiles.
 - The point light never enters walls, the bear, or other objects.
 - Shadows remain visible near walls.
@@ -80,7 +80,7 @@ Assets are resolved through `build/paths.js`:
 
 The main menu uses `SceneController.setCoverSkybox` with `com.demensdeum.game.cover`. Every cube face is pure white, and the front face shows the cover artwork cropped to fill a centered circle, with white corners. The circle radius adapts to the viewport aspect so it stays round and fully visible in portrait and landscape. In-game skyboxes still use their six face textures.
 
-Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple model requires it.
+Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB assets require it.
 
 ## Important Invariants
 
@@ -91,11 +91,12 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple mode
 - The shadow camera uses a near plane of `0.01`; do not raise it without checking shadows near walls.
 - Map visibility is derived from the camera frustum, not a fixed region.
 - Collision uses the hero footprint with `InGameState.heroCollisionHalfSize`.
-- Map generation never overwrites existing tiles, so rendered walls, apples, sharks, and teleports stay in sync with collision and pickup state.
-- Completing level 100 restarts the game at level 1 with the initial apple count; there is no end video.
+- Map generation never overwrites existing tiles, so rendered walls, sharks, and teleports stay in sync with collision state.
+- Completing level 100 restarts the game at level 1; there is no end video.
+- Snowballs are unlimited, and each shark hit removes the shark with a 25 percent chance.
 - The main menu has no play button and starts `InGameState` on its own timeout.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
-- iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press fires apples.
+- iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press throws snowballs.
 
 ## Git And Deployment
 

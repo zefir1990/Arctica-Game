@@ -26,15 +26,6 @@ export class GameMap {
         const key = `${position.x}-${position.y}`;
         this.tiles[key] = tile;
     }
-    setApple(args) {
-        const tile = new GameMapTile({
-            isSolid: false,
-            item: GameMapTileEntity.Apple
-        });
-        const position = args.position;
-        const key = `${position.x}-${position.y}`;
-        this.tiles[key] = tile;
-    }
     setFloor(args) {
         const position = args.position;
         const key = `${position.x}-${position.y}`;

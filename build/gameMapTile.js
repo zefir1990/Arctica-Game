@@ -8,9 +8,6 @@ export class GameMapTile {
     isTeleport() {
         return this.entity == GameMapTileEntity.Teleport;
     }
-    isApple() {
-        return this.entity == GameMapTileEntity.Apple;
-    }
     isShark() {
         return this.entity == GameMapTileEntity.Shark;
     }

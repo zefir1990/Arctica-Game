@@ -2,13 +2,13 @@
 
 **Polar Bear's Subaquatic Odyssey** — a 3D browser game about a polar bear exploring procedurally generated underwater mazes.
 
-Collect apples, use them as projectiles against sharks, and find the teleporter to descend through 100 levels. The game is built with plain JavaScript ES modules and Three.js. There is no build step: the browser loads the modules directly through an import map.
+Throw snowballs at sharks and find the teleporter to descend through 100 levels. The game is built with plain JavaScript ES modules and Three.js. There is no build step: the browser loads the modules directly through an import map.
 
 ## Gameplay
 
 - Swim through a procedural maze of floor and wall tiles.
-- Collect apples to increase your ammunition.
-- Fire apples to destroy sharks. Sharks also block movement.
+- Snowballs are unlimited.
+- Each snowball hit has a 1 in 4 chance to remove the shark. Sharks also block movement.
 - Find the teleporter on each level to advance.
 - Finish level 100 to restart the game from level 1.
 - The UI language is detected from the browser: `ru` locales use Russian, everything else uses English.
@@ -19,8 +19,8 @@ Collect apples, use them as projectiles against sharks, and find the teleporter 
 | --- | --- |
 | Mouse drag | Move the bear; a virtual joystick appears at the press point |
 | Touch drag | Move the bear; a virtual joystick appears at the touch point |
-| Attack button | Fire an apple |
-| Double tap / double click | Fire an apple |
+| Attack button | Throw a snowball |
+| Double tap / double click | Throw a snowball |
 
 The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay. The cover screen has no buttons; the game starts automatically after 6 seconds.
 
@@ -91,7 +91,7 @@ CompanyLogoState
 
 - `Context` owns the canvas, renderer, scene controller, sound player, translator, and current state.
 - `SceneController` wraps Three.js: renderers, camera, lights, models, animations, picking, and CSS3D objects.
-- `MapController` stores the logical tile grid and generates regions, rooms, sharks, apples, and teleport paths.
+- `MapController` stores the logical tile grid and generates regions, rooms, sharks, and teleport paths.
 - `MapAdapter` mirrors the logical grid into 3D scene objects and removes tiles outside the visible region.
 - `SimplePhysicsController` performs raycast-based collision checks for movable objects.
 - `DecorControls` and the `SceneObjectCommand*` classes provide small command-based animations.
@@ -119,16 +119,16 @@ Current skyboxes:
 - `com.demensdeum.masonry.black`
 - `com.demensdeum.masonry.dark`
 
-The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those files: `com.demensdeum.arctica.apple.model.glb` uses Draco compression.
+The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those files: compressed GLB assets require the decoder.
 
 ## Development notes
 
 - `build/three/` is intentionally trimmed to the addons the game imports. When adding a Three.js addon, copy it from the same Three.js version (`r162dev`) and keep its relative imports intact.
 - `build/runtime.js` defines a no-op `debugPrint`. Uncomment its `console.log` to enable logging.
 - The debug flag is read in `build/main.js` as `options.debugEnabled === "true"`. Pass options to `main(...)` if you need `Context` to print errors instead of showing alerts.
-- `InGameState` exposes itself as `document.__global_arctica_inGameState`; `fireApple()` and level state can be inspected from the browser console.
+- `InGameState` exposes itself as `document.__global_arctica_inGameState`; `fireSnowball()` and level state can be inspected from the browser console.
 - Localization keys are defined in `build/localizedStrings.js`.
-- Gameplay tuning values live in `build/inGameState.js` (`lastLevel`, `applesCount`) and `build/options.js` (`roomSizeLimit`).
+- Gameplay tuning values live in `build/inGameState.js` (`lastLevel`, `snowballSharkRemoveProbability`) and `build/options.js` (`roomSizeLimit`).
 
 ## Known issues
 
