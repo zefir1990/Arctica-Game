@@ -4,6 +4,8 @@
 
 Throw snowballs at sharks and find the teleporter to descend through 100 levels. The game is built with plain JavaScript ES modules and Three.js. There is no build step: the browser loads the modules directly through an import map.
 
+![GameCover](GameCover.jpg)
+
 ## Gameplay
 
 - Swim through a procedural maze of floor and wall tiles.
