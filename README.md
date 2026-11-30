@@ -27,8 +27,6 @@ The bear faces the direction of movement. The attack button appears in the lower
 ## Tech stack
 
 - [Three.js](https://threejs.org/) `r162dev` — WebGL rendering, GLTF and HDR loading, CSS3D overlays, orbit debug camera.
-- [dat.GUI](https://github.com/dataarts/dat.gui) — hidden debug panel.
-- [Eruda](https://github.com/liriliri/eruda) — in-page mobile console.
 - Vanilla JavaScript with native ES modules and an import map.
 - Draco decoder for compressed GLTF assets.
 
@@ -75,11 +73,9 @@ Arctica-Game/
     ├── mapAdapter.js           Grid-to-3D scene synchronization
     ├── inGameState.js          Gameplay state
     ├── ...                     States, commands, physics, utilities
-    ├── three/                  Trimmed Three.js distribution
-    │   ├── three.module.js
-    │   └── examples/jsm/       Only used addons and the Draco decoder
-    ├── dat.gui/                dat.GUI module and license
-    └── eruda/                  Eruda console
+    └── three/                  Trimmed Three.js distribution
+        ├── three.module.js
+        └── examples/jsm/       Only used addons and the Draco decoder
 ```
 
 ## Architecture
@@ -146,5 +142,3 @@ The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those fi
 - Original game: [Polar Bear's Subaquatic Odyssey](https://github.com/demensdeum/Polar-Bear-s-Subaquatic-Odyssey) by DemensDeum.
 - Asset attribution: see [`assets/CREDITS.md`](assets/CREDITS.md).
 - Three.js — MIT, see `build/three/LICENSE`.
-- dat.GUI — Apache-2.0, see `build/dat.gui/LICENSE`.
-- Eruda — MIT.

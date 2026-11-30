@@ -15,10 +15,8 @@
 <script type="importmap">
   {
     "imports": {
-      "dat.gui": "./build/dat.gui/dat.gui.module.js",
       "three": "./build/three/three.module.js",
-      "three/examples/": "./build/three/examples/",
-      "dat.gui.module.js.map": "./build/dat.gui/dat.gui.module.js.map"
+      "three/examples/": "./build/three/examples/"
     }
   }
 </script>
@@ -35,7 +33,6 @@
     </tr>
     </table>
   </div>
-  <div class = "moveGUI"></div>
   <div id="css-canvas-top" onmousedown="if (event.preventDefault) event.preventDefault()" style="pointer-events: none;"></div>
   <canvas class = "webgl"></canvas>
   <div id="css-canvas-bottom" onmousedown="if (event.preventDefault) event.preventDefault()" style="pointer-events: none;"></div>
@@ -55,8 +52,4 @@
     }      
   </script>
   <script type="module" src="./build/main.js"></script>
-  <script src="build/eruda/eruda.js"></script>
-  <script>
-    eruda.init()
-  </script>
 </body>

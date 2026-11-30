@@ -58,16 +58,6 @@ canvas {
     z-index: 10000;
 }
 
-.moveGUI { 
-    -webkit-touch-callout: none;
-    position: absolute;
-    top: 6em;
-    right: 8em;
-    transform: scale(2.2);
-    display: none;
-    z-index: 3;
-}
-
 .gameplayGUI {
     -webkit-user-select: none;
     -webkit-touch-callout: none;

@@ -5,7 +5,6 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import { Utils } from "./utils.js";
 import { SceneObject } from "./sceneObject.js";
-import * as dat from "dat.gui";
 import { Names } from "./names.js";
 import { SimplePhysicsController } from "./simplePhysicsController.js";
 import { PhysicsControllerCollisionDirection } from "./physicsControllerCollisionDirection.js";
@@ -20,10 +19,6 @@ import { CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import { CSS3DObject } from "three/examples/jsm/renderers/CSS3DRenderer.js";
 import { GameVector3 } from "./gameVector3.js";
 import { GameCssObject3D } from "./gameCssObject3D.js";
-const gui = new dat.GUI({ autoPlace: false });
-var moveGUIElement = document.querySelector('.moveGUI');
-var guiDomElement = gui.domElement;
-moveGUIElement === null || moveGUIElement === void 0 ? void 0 : moveGUIElement.appendChild(guiDomElement);
 export class SceneController {
     constructor(canvas, physicsController, physicsEnabled, gameSettings, flyMode = false) {
         var _a, _b;
@@ -314,12 +309,6 @@ export class SceneController {
     commandWithName(name) {
         return this.commands[name];
     }
-    addText(name, object, userInteractionsEnabled = false) {
-        const field = gui.add(object, name);
-        if (userInteractionsEnabled == false) {
-            field.domElement.style.pointerEvents = "none";
-        }
-    }
     addLight() {
         if (this.shadowsEnabled == false) {
             debugPrint("Can't add light, because shadows are disabled");
@@ -344,9 +333,6 @@ export class SceneController {
         this.light.position.y = position.y;
         this.light.position.z = position.z;
     }
-    addValueFloat(name, object, minimal, maximal, onChange) {
-        gui.add(object, name, minimal, maximal).onChange(onChange);
-    }
     saveGameSettings() {
         this.gameSettings.save();
     }
@@ -365,7 +351,6 @@ export class SceneController {
         }
         this.animationsStep(delta);
         this.render();
-        this.updateUI();
     }
     controlsStep(delta) {
         Object.keys(this.objects).forEach(key => {
@@ -708,28 +693,6 @@ export class SceneController {
         output.serialize();
         return output;
     }
-    addButton(name, object) {
-        gui.add(object, name);
-        const boxSize = 1;
-        const boxGeometry = new THREE.BoxGeometry(boxSize, boxSize, boxSize);
-        const material = new THREE.MeshStandardMaterial({
-            color: "white",
-            map: this.loadingPlaceholderTexture,
-            transparent: true,
-            opacity: 0
-        });
-        const box = new THREE.Mesh(boxGeometry, material);
-        box.position.x = 0;
-        box.position.y = 0;
-        box.position.z = 0;
-        const buttonSceneObject = new SceneObject(name, "Button", "", "", box, false, null, new Date().getTime());
-        this.objects[name] = buttonSceneObject;
-    }
-    updateUI() {
-        for (const i in gui.__controllers) {
-            gui.__controllers[i].updateDisplay();
-        }
-    }
     removeAllSceneObjectsExceptCamera() {
         Object.keys(this.objects).map(k => {
             if (k == Names.Camera) {
@@ -739,9 +702,6 @@ export class SceneController {
         });
         this.scene.background = null;
         this.currentSkyboxName = null;
-        for (const i in gui.__controllers) {
-            gui.remove(gui.__controllers[i]);
-        }
         Object.keys(this.objects).map(k => {
             delete this.commands[k];
         });
