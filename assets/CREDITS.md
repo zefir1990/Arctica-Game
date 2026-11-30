@@ -110,14 +110,7 @@ pzUH
 https://opengameart.org/content/free-bubble-game-button-pack
 
 
-Music: Polar Bear
-by Justin Tuijl
-https://freemusicarchive.org/music/justin-tuijl/environmental-army/polar-bear/
-
-Title : Happy Boy End Theme
-Artist : Kevin MacLeod
-Genre : Cinematic
-Mood : Happy
+Music: By Suno AI
 
 © Licence:
 You’re free to use this song in any of your videos, but you must include the following in your video description:
@@ -125,4 +118,4 @@ Happy Boy End Theme by Kevin MacLeod is licensed under a Creative Commons Attrib
 Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100648
 Artist: http://incompetech.com/
 
-Other resources by DemensDeum
+Other resources by Zefir1990
