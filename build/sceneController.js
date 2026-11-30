@@ -80,9 +80,7 @@ export class SceneController {
         this.renderers.push(this.css3DRendererBottom);
         this.renderers.push(this.renderer);
         this.renderers.push(this.css3DRendererTop);
-        this.renderers.forEach((renderer) => {
-            renderer.setSize(this.windowWidth(), this.windowHeight());
-        });
+        this.resize();
         if (this.highQuality) {
             this.renderer.setPixelRatio(window.devicePixelRatio);
         }
@@ -96,20 +94,36 @@ export class SceneController {
         this.pmremGenerator = new THREE.PMREMGenerator(this.renderer);
         this.pmremGenerator.compileEquirectangularShader();
         document.body.appendChild(this.renderer.domElement);
-        const camera = this.camera;
-        const renderer = this.renderer;
         const self = this;
+        let resizeRequest = 0;
         const onWindowResize = () => {
-            debugPrint("onWindowResize");
-            camera.aspect = self.windowWidth() / self.windowHeight();
-            camera.updateProjectionMatrix();
-            this.renderers.forEach((renderer) => {
-                renderer.setSize(self.windowWidth(), self.windowHeight());
+            if (resizeRequest != 0) {
+                return;
+            }
+            resizeRequest = window.requestAnimationFrame(() => {
+                resizeRequest = 0;
+                self.resize();
             });
         };
         window.addEventListener("resize", onWindowResize, false);
-        this.debugControls = new OrbitControls(camera, renderer.domElement);
+        window.addEventListener("orientationchange", onWindowResize, false);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener("resize", onWindowResize, false);
+        }
+        this.debugControls = new OrbitControls(this.camera, this.renderer.domElement);
         debugPrint(this.debugControls);
+    }
+    resize() {
+        const width = this.windowWidth();
+        const height = this.windowHeight();
+        this.camera.aspect = width / height;
+        this.camera.updateProjectionMatrix();
+        this.renderers.forEach((renderer) => {
+            renderer.setSize(width, height);
+        });
+        if (this.highQuality) {
+            this.renderer.setPixelRatio(window.devicePixelRatio);
+        }
     }
     lockOrbitControls() {
         this.debugControls.maxPolarAngle = Math.PI / 2 - Utils.degreesToRadians(50);
@@ -123,12 +137,16 @@ export class SceneController {
         this.scene.fog = new THREE.Fog(color, near, far);
     }
     windowWidth() {
-        debugPrint("windowWidth: " + window.innerWidth);
-        return window.innerWidth;
+        const visualViewport = window.visualViewport;
+        const width = visualViewport ? visualViewport.width : window.innerWidth;
+        debugPrint("windowWidth: " + width);
+        return Math.max(1, Math.round(width));
     }
     windowHeight() {
-        debugPrint("windowHeight: " + window.innerHeight);
-        return window.innerHeight;
+        const visualViewport = window.visualViewport;
+        const height = visualViewport ? visualViewport.height : window.innerHeight;
+        debugPrint("windowHeight: " + height);
+        return Math.max(1, Math.round(height));
     }
     visibleTileBounds() {
         this.camera.updateMatrixWorld();
