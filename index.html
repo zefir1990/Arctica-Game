@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+<title>Подводная одиссея белого мишки (Polar Bear's Subaquatic Odyssey)</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+<script type="importmap">
+  {
+    "imports": {
+      "dat.gui": "./build/dat.gui/dat.gui.module.js",
+      "three": "./build/three/three.module.js",
+      "three/examples/": "./build/three/examples/",
+      "dat.gui.module.js.map": "./build/dat.gui/dat.gui.module.js.map"
+    }
+  }
+</script>
+</head>
+<body>
+  <div class="companyLogoContainer">
+    <table style="width: 100%; height: 100%;">
+    <tr>
+      <td style="width: 5%;"></td>
+      <td>
+        <img class="companyLogo" onload="document.global_gameplay_companyLogoLoaded = true" onmousedown="if (event.preventDefault) event.preventDefault()" src="./assets/com.demensdeum.company.logo.texture.svg"/>
+      </td>
+      <td style="width: 5%;"></td>
+    </tr>
+    </table>
+  </div>
+  <div class = "moveGUI"></div>
+  <div id="css-canvas-top" onmousedown="if (event.preventDefault) event.preventDefault()" style="pointer-events: none;"></div>
+  <canvas class = "webgl"></canvas>
+  <div id="css-canvas-bottom" onmousedown="if (event.preventDefault) event.preventDefault()" style="pointer-events: none;"></div>
+  <div class = "gameplayGUI">
+    <p><img class="guiButton" src="./assets/com.demensdeum.gui.order.button.texture.svg" onmousedown="if (event.preventDefault) event.preventDefault()" onclick="document.global_gameplay_inGameState.switchOrder()"/></p>
+    <p><img class="guiButton" src="./assets/com.demensdeum.gui.build.button.texture.svg" onmousedown="if (event.preventDefault) event.preventDefault()" onclick="document.global_gameplay_inGameState.build()"/></p>    
+    <p id="guiBalanceText">0 ₳</p>   
+  </div>
+  <div class = "versionGUI">
+    <p id="guiVersionText"><Version></p>
+  </div>
+  <script>
+    if (window.location.protocol === 'http:') {
+      var newUrl = window.location.href.replace('http:', 'https:')
+      window.location.assign(newUrl)
+    }      
+  </script>
+  <script type="module" src="./build/main.js"></script>
+  <script src="build/eruda/eruda.js"></script>
+  <script>
+    eruda.init()
+  </script>
+</body>
