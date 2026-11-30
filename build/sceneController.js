@@ -677,7 +677,7 @@ export class SceneController {
         debugPrint(args.text);
         debugPrint(args.okCallback);
         debugPrint(args.cancelCallback);
-        // BROWSERS BUG: https://github.com/demensdeum/Masonry-AR/issues/64
+        // BROWSERS BUG: https://github.com/zefir1990/Masonry-AR/issues/64
         setTimeout(() => {
             inputField.focus();
         }, 500);

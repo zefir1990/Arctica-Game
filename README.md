@@ -143,6 +143,6 @@ The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those fi
 
 ## Credits
 
-- Original game: [Polar Bear's Subaquatic Odyssey](https://github.com/demensdeum/Polar-Bear-s-Subaquatic-Odyssey) by DemensDeum.
+- Original game: [Polar Bear's Subaquatic Odyssey](https://github.com/zefir1990/Polar-Bear-s-Subaquatic-Odyssey) by DemensDeum.
 - Asset attribution: see [`assets/CREDITS.md`](assets/CREDITS.md).
 - Three.js — MIT, see `build/three/LICENSE`.
