@@ -97,6 +97,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB
 - Map generation never overwrites existing tiles, so rendered walls, apples, sharks, and teleports stay in sync with collision and pickup state.
 - Completing level 100 restarts the game at level 1; there is no end video.
 - Apples are ammunition: each shot consumes one apple, and an apple hit removes the shark. At zero apples the bear fires unlimited snowballs, and each snowball hit removes the shark with a 25 percent chance.
+- `SceneController` reuses one `GLTFLoader` and one `DRACOLoader`; never create a loader per model, because each Draco decoder allocates a WASM instance and exhausts memory.
 - The main menu has no skybox and no play button; it shows `GameCover.jpg` fullscreen and starts `InGameState` on its own timeout.
 - `music.mp3` loops forever through every state and starts on the first user gesture when autoplay is blocked.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.

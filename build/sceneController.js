@@ -26,6 +26,10 @@ export class SceneController {
         this.stepCounter = 0;
         this.texturesToLoad = [];
         this.textureLoader = new THREE.TextureLoader();
+        this.dracoLoader = new DRACOLoader();
+        this.dracoLoader.setDecoderPath('build/three/examples/jsm/libs/draco/');
+        this.modelLoader = new GLTFLoader();
+        this.modelLoader.setDRACOLoader(this.dracoLoader);
         this.clock = new THREE.Clock();
         this.animationContainers = {};
         this.objects = {};
@@ -788,10 +792,7 @@ export class SceneController {
         const sceneController = this;
         const sceneObject = new SceneObject(args.name, "Model", "NONE", args.modelName, box, args.isMovable, args.controls, new Date().getTime());
         sceneController.addSceneObject(sceneObject);
-        const modelLoader = new GLTFLoader();
-        const dracoLoader = new DRACOLoader();
-        dracoLoader.setDecoderPath('build/three/examples/jsm/libs/draco/');
-        modelLoader.setDRACOLoader(dracoLoader);
+        const modelLoader = this.modelLoader;
         const modelPath = Paths.modelPath(args.modelName);
         const self = this;
         const onModelLoaded = (container) => {
