@@ -62,6 +62,22 @@ export class MapController {
         const position = args.position;
         return this.map.tileAt({ position: position }) != null;
     }
+    isAreaWalkable(args) {
+        const { position, halfSize } = args;
+        const minimumX = Math.floor(position.x - halfSize + 0.5);
+        const maximumX = Math.floor(position.x + halfSize + 0.5);
+        const minimumY = Math.floor(position.y - halfSize + 0.5);
+        const maximumY = Math.floor(position.y + halfSize + 0.5);
+        for (let y = minimumY; y <= maximumY; y++) {
+            for (let x = minimumX; x <= maximumX; x++) {
+                const tile = this.map.tileAt({ position: new GameVector2D(x, y) });
+                if (tile == null || tile.isSolid || tile.isShark()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
     isShark(args) {
         const position = args.position;
         return this.map.tileAt({ position: position }).entity == GameMapTileEntity.Shark;

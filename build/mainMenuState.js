@@ -1,5 +1,6 @@
 import { GameVector3 } from "./gameVector3.js";
-import { IntroVideoState } from "./introVideoState.js";
+import { InGameState } from "./inGameState.js";
+import { raiseCriticalError } from "./runtime.js";
 export class MainMenuState {
     constructor(name, context) {
         this.switchMillisecondsTimeout = 6000;
@@ -45,39 +46,6 @@ export class MainMenuState {
                 stickToCamera: true
             }
         });
-        const wikiButtonDiv = document.createElement('div');
-        wikiButtonDiv.onclick = () => {
-            const url = "https://github.com/demensdeum/Polar-Bear-s-Subaquatic-Odyssey";
-            window.location.assign(url);
-        };
-        wikiButtonDiv.textContent = this.context.translator.translatedStringForKey("INFO_BUTTON");
-        wikiButtonDiv.style.color = "white";
-        wikiButtonDiv.style.backgroundColor = 'gray';
-        wikiButtonDiv.style.fontSize = "30px";
-        wikiButtonDiv.style.padding = "22px";
-        this.context.sceneController.addCssPlaneObject({
-            name: "wikiButton",
-            div: wikiButtonDiv,
-            planeSize: {
-                width: 2,
-                height: 2
-            },
-            position: GameVector3.zeroBut({
-                x: -0.4,
-                y: 2,
-                z: -5
-            }),
-            rotation: new GameVector3(0, 0, 0),
-            scale: new GameVector3(0.01, 0.01, 0.01),
-            shadows: {
-                receiveShadow: false,
-                castShadow: false
-            },
-            display: {
-                isTop: true,
-                stickToCamera: true
-            }
-        });
     }
     step() {
         const diffMilliseconds = Math.abs((new Date().getTime() - this.startDate.getTime()));
@@ -87,7 +55,13 @@ export class MainMenuState {
     }
     playButtonDidPress() {
         this.context.sceneController.removeAllSceneObjectsExceptCamera();
-        const introState = new IntroVideoState("IntroVideoState", this.context);
-        this.context.transitionTo(introState);
+        const canvas = this.context.canvas;
+        if (canvas) {
+            const inGameState = new InGameState("initializationScreenState", canvas, this.context);
+            this.context.transitionTo(inGameState);
+        }
+        else {
+            raiseCriticalError("Can't start game - canvas is null!!!11");
+        }
     }
 }

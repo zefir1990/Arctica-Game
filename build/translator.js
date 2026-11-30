@@ -1,7 +1,15 @@
 import { localizedStrings } from "./localizedStrings.js";
 export class Translator {
     constructor() {
-        this.locale = "en";
+        this.locale = Translator.detectLocale();
+    }
+    static detectLocale() {
+        if (typeof navigator === "undefined") {
+            return "en";
+        }
+        const clientLanguages = navigator.languages !== undefined ? navigator.languages : [navigator.language];
+        const primaryLanguage = clientLanguages.find((language) => typeof language === "string") || "en";
+        return primaryLanguage.toLowerCase().startsWith("ru") ? "ru" : "en";
     }
     translatedStringForKey(key) {
         if (!(this.locale in localizedStrings)) {

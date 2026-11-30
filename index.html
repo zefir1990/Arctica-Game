@@ -39,7 +39,8 @@
     <p id="guiVersionText"><Version></p>
   </div>
   <script>
-    if (window.location.protocol === 'http:') {
+    var isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    if (window.location.protocol === 'http:' && !isLocalhost) {
       var newUrl = window.location.href.replace('http:', 'https:')
       window.location.assign(newUrl)
     }      

@@ -1,4 +1,4 @@
-import { LocaleSelectorState } from "./localeSelectorState.js";
+import { MainMenuState } from "./mainMenuState.js";
 import { State } from "./state.js";
 import { Utils } from "./utils.js";
 export class CompanyLogoState extends State {
@@ -15,10 +15,8 @@ export class CompanyLogoState extends State {
         const diffMilliseconds = Math.abs((new Date().getTime() - this.startDate.getTime()));
         if (diffMilliseconds > this.switchMillisecondsTimeout) {
             Utils.hideHtmlElement({ name: "companyLogoContainer" });
-            const localeSelectorState = new LocaleSelectorState("Locale Selector State", this.context);
-            // @ts-ignore
-            document.global_gameplay_localeSelectorState = localeSelectorState;
-            this.context.transitionTo(localeSelectorState);
+            const mainMenuState = new MainMenuState("MainMenuState", this.context);
+            this.context.transitionTo(mainMenuState);
         }
         else if (companyLogoLoaded == true) {
             Utils.showHtmlElement({ name: "companyLogoContainer" });

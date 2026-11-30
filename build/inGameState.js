@@ -324,29 +324,26 @@ export class InGameState {
             const inputDiffX = inputEvent.value.x;
             const inputDiffY = inputEvent.value.y;
             if (inputEvent.name == GameInputMouseEventNames.MouseMove) {
-                let targetPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
-                let solidCheckPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
-                const deumMode = false;
-                const speedLimit = deumMode ? 0.1 : 0.02;
-                const ratio = deumMode ? 0.2 : 0.12;
-                const diffXnegative = inputDiffX < 0;
-                const diffYnegative = inputDiffY < 0;
-                var diffX = Math.min(Math.abs(inputDiffX * ratio), Math.abs(speedLimit));
-                var diffY = Math.min(Math.abs(inputDiffY * ratio), Math.abs(speedLimit));
-                diffX = diffXnegative ? -diffX : diffX;
-                diffY = diffYnegative ? -diffY : diffY;
-                targetPosition.x += diffX;
-                targetPosition.z += diffY;
-                solidCheckPosition.x += 0.5 + diffX * 2;
-                solidCheckPosition.z += 0.5 + diffY * 2;
-                {
-                    const solidCheckX = Math.floor(solidCheckPosition.x);
-                    const solidCheckY = Math.floor(solidCheckPosition.z);
-                    if (this.mapController.isSolid({ position: new GameVector2D(solidCheckX, solidCheckY) }) ||
-                        this.mapController.isShark({ position: new GameVector2D(solidCheckX, solidCheckY) })) {
-                        debugPrint("Can't move - wall or shark");
-                        return;
-                    }
+                const speedLimit = 0.02;
+                const ratio = 0.12;
+                const diffX = Math.max(-speedLimit, Math.min(speedLimit, inputDiffX * ratio));
+                const diffY = Math.max(-speedLimit, Math.min(speedLimit, inputDiffY * ratio));
+                const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
+                const targetPosition = heroPosition.clone();
+                const horizontalPosition = targetPosition.clone();
+                horizontalPosition.x += diffX;
+                if (this.canOccupyPosition(horizontalPosition)) {
+                    targetPosition.x = horizontalPosition.x;
+                }
+                const verticalPosition = targetPosition.clone();
+                verticalPosition.z += diffY;
+                if (this.canOccupyPosition(verticalPosition)) {
+                    targetPosition.z = verticalPosition.z;
+                }
+                const movedX = targetPosition.x - heroPosition.x;
+                const movedZ = targetPosition.z - heroPosition.z;
+                if (movedX == 0 && movedZ == 0) {
+                    return;
                 }
                 if (this.isMoveAnimationPlaying == false) {
                     // this.context.sceneController.objectPlayAnimation(
@@ -360,7 +357,7 @@ export class InGameState {
                     name: Names.Hero,
                     position: targetPosition
                 });
-                const rotationY = Math.atan2(inputDiffX, inputDiffY);
+                const rotationY = Math.atan2(movedX, movedZ);
                 this.context.sceneController.rotateObject({
                     name: Names.Hero,
                     rotation: new GameVector3(0, Utils.degreesToRadians(180) + rotationY, 0)
@@ -377,4 +374,11 @@ export class InGameState {
             }
         }
     }
+    canOccupyPosition(position) {
+        return this.mapController.isAreaWalkable({
+            position: new GameVector2D(position.x, position.z),
+            halfSize: InGameState.heroCollisionHalfSize
+        });
+    }
 }
+InGameState.heroCollisionHalfSize = 0.2;
