@@ -10,7 +10,7 @@ export class MainMenuState {
     }
     initialize() {
         this.context.sceneController.switchSkyboxIfNeeded({
-            name: "com.demensdeum.masonry.black",
+            name: "com.demensdeum.game.cover",
             environmentOnly: false
         });
         const self = this;

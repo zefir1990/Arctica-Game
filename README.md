@@ -119,6 +119,7 @@ Model and texture stems are referenced from code; the suffix and extension are a
 
 Current skyboxes:
 
+- `com.demensdeum.game.cover`
 - `com.demensdeum.arctic.black`
 - `com.demensdeum.masonry.black`
 - `com.demensdeum.masonry.dark`
