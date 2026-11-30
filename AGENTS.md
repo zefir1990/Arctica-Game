@@ -40,7 +40,7 @@ Useful checks:
 The game uses a small state machine:
 
 ```text
-CompanyLogoState -> MainMenuState -> InGameState -> EndVideoState -> MainMenuState
+CompanyLogoState -> MainMenuState -> InGameState -> InGameState restarts at level 1 after level 100
 ```
 
 Key modules:
@@ -91,6 +91,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple mode
 - Map visibility is derived from the camera frustum, not a fixed region.
 - Collision uses the hero footprint with `InGameState.heroCollisionHalfSize`.
 - Map generation never overwrites existing tiles, so rendered walls, apples, sharks, and teleports stay in sync with collision and pickup state.
+- Completing level 100 restarts the game at level 1 with the initial apple count; there is no end video.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
 - iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press fires apples.
 

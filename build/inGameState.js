@@ -12,7 +12,6 @@ import { MapAdapter } from "./mapAdapter.js";
 import { GameVector2D } from "./gameVector2D.js";
 import { GameMapTileEntity } from "./gameMapTileEntity.js";
 import { Paths } from "./paths.js";
-import { EndVideoState } from "./endVideoState.js";
 //import { float } from "./types.js"
 export class InGameState {
     constructor(name, canvas, context) {
@@ -24,7 +23,7 @@ export class InGameState {
         this.previousVisionBounds = null;
         this.levelCount = 1;
         this.lastLevel = 100;
-        this.applesCount = 20;
+        this.applesCount = InGameState.initialApplesCount;
         this.name = name;
         this.context = context;
         this.canvas = canvas;
@@ -172,6 +171,9 @@ export class InGameState {
     }
     initializeLevel() {
         //this.projectileDistance = 0
+        if (this.projectile) {
+            this.hideProjectile();
+        }
         this.context.sceneController.removeAllSceneObjectsExceptCamera();
         this.mapController = new MapController();
         this.mapAdapter = new MapAdapter(this.context);
@@ -311,16 +313,12 @@ export class InGameState {
         const x = Math.floor(heroPosition.x + 0.5);
         const y = Math.floor(heroPosition.z + 0.5);
         if (this.mapController.isTeleport({ position: new GameVector2D(x, y) })) {
-            if (this.levelCount < this.lastLevel) {
-                this.levelCount += 1;
-                this.initializeLevel();
+            this.levelCount += 1;
+            if (this.levelCount > this.lastLevel) {
+                this.levelCount = 1;
+                this.applesCount = InGameState.initialApplesCount;
             }
-            else {
-                this.context.sceneController.removeAllSceneObjectsExceptCamera();
-                const endVideoState = new EndVideoState("EndVideoState", this.context);
-                this.context.transitionTo(endVideoState);
-                return true;
-            }
+            this.initializeLevel();
             return true;
         }
         return false;
@@ -419,6 +417,7 @@ export class InGameState {
         });
     }
 }
+InGameState.initialApplesCount = 20;
 InGameState.heroCollisionHalfSize = 0.2;
 InGameState.lightHeight = 1.1;
 InGameState.maximumLightOffset = 0.5;

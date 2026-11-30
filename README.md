@@ -10,7 +10,7 @@ Collect apples, use them as projectiles against sharks, and find the teleporter 
 - Collect apples to increase your ammunition.
 - Fire apples to destroy sharks. Sharks also block movement.
 - Find the teleporter on each level to advance.
-- Finish level 100 to reach the ending video.
+- Finish level 100 to restart the game from level 1.
 - The UI language is detected from the browser: `ru` locales use Russian, everything else uses English.
 
 ## Controls
@@ -87,8 +87,7 @@ The game is a small state machine driven by `Context`:
 CompanyLogoState
   → MainMenuState
   → InGameState
-  → EndVideoState
-  → MainMenuState
+  ↺ level 1 after level 100
 ```
 
 - `Context` owns the canvas, renderer, scene controller, sound player, translator, and current state.
