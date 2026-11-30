@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Подводная одиссея белого мишки (Polar Bear's Subaquatic Odyssey)</title>
 <link rel="stylesheet" type="text/css" href="style.css">
+<script>
+  document.addEventListener('gesturestart', function (event) { event.preventDefault() }, { passive: false })
+  document.addEventListener('gesturechange', function (event) { event.preventDefault() }, { passive: false })
+  document.addEventListener('gestureend', function (event) { event.preventDefault() }, { passive: false })
+  document.addEventListener('touchmove', function (event) {
+    if (event.touches.length > 1) { event.preventDefault() }
+  }, { passive: false })
+</script>
 <script type="importmap">
   {
     "imports": {

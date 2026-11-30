@@ -1,9 +1,17 @@
 * {
     -webkit-touch-callout: none;
+    touch-action: none;
+}
+
+html {
+    touch-action: none;
+    overscroll-behavior: none;
 }
 
 body {
     -webkit-touch-callout: none;
+    touch-action: none;
+    overscroll-behavior: none;
     background-image: url('./assets/com.demensdeum.main.background.texture.jpg');
     background-color: black;    
     margin: 0;
@@ -24,6 +32,7 @@ body {
 
 canvas {
     -webkit-touch-callout: none;
+    touch-action: none;
     position: absolute;
     background-color: transparent;
     display: block;
