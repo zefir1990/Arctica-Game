@@ -1,3 +1,3 @@
 export class Options {
 }
-Options.visibleMapRegion = 9;
+Options.roomSizeLimit = 9;

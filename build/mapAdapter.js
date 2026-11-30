@@ -2,7 +2,6 @@ import { DecorControls } from "./decorControls.js";
 import { GameMapTileEntity as GameMapTileEntity } from "./gameMapTileEntity.js";
 import { GameVector2D } from "./gameVector2D.js";
 import { GameVector3 } from "./gameVector3.js";
-import { Options } from "./options.js";
 import { debugPrint } from "./runtime.js";
 import { SceneObjectCommandIdle } from "./sceneObjectCommandIdle.js";
 import { Utils } from "./utils.js";
@@ -19,12 +18,9 @@ export class MapAdapter {
         let newTiles = new Set();
         const oldTiles = new Set(this.addedTilesNames);
         const map = args.map;
-        const centerCursor = args.centerCursor;
-        const region = Options.visibleMapRegion;
-        const startCursorX = centerCursor.x - Math.floor(region * 0.5);
-        const startCursorY = centerCursor.y - Math.floor(region * 0.5);
-        for (var cursorY = startCursorY; cursorY < centerCursor.y + region; cursorY++) {
-            for (var cursorX = startCursorX; cursorX < centerCursor.x + region; cursorX++) {
+        const bounds = args.bounds;
+        for (let cursorY = bounds.minimumY; cursorY <= bounds.maximumY; cursorY++) {
+            for (let cursorX = bounds.minimumX; cursorX <= bounds.maximumX; cursorX++) {
                 const tile = map.tileAt({
                     position: new GameVector2D(cursorX, cursorY)
                 });

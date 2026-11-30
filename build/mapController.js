@@ -9,41 +9,37 @@ export class MapController {
     }
     generateRegion(args) {
         const { overwrite = false, roomFrequency = 40 } = args;
-        const centerCursor = args.centerCursor;
-        const region = Options.visibleMapRegion;
-        for (var y = 0; y < region; y++) {
-            for (var x = 0; x < region; x++) {
-                const cursorX = centerCursor.x - Math.floor(region * 0.5) + x;
-                const cursorY = centerCursor.y - Math.floor(region * 0.5) + y;
-                if (!overwrite && this.map.tileAt({ position: new GameVector2D(cursorX, cursorY) })) {
+        const bounds = args.bounds;
+        for (let y = bounds.minimumY; y <= bounds.maximumY; y++) {
+            for (let x = bounds.minimumX; x <= bounds.maximumX; x++) {
+                if (!overwrite && this.map.tileAt({ position: new GameVector2D(x, y) })) {
                     continue;
                 }
                 if (args.onlyFloor) {
                     this.map.setFloor({
-                        position: new GameVector2D(cursorX, cursorY)
+                        position: new GameVector2D(x, y)
                     });
                 }
                 else {
                     const isSolid = Utils.randomBool();
                     if (isSolid) {
                         this.map.setWall({
-                            position: new GameVector2D(cursorX, cursorY)
+                            position: new GameVector2D(x, y)
                         });
                     }
                     else {
                         const isRoom = Utils.randomInt(roomFrequency) == 0;
                         if (isRoom) {
                             this.putRoomAt({
-                                centerCursor: new GameVector2D(cursorX, cursorY)
+                                centerCursor: new GameVector2D(x, y)
                             });
                         }
                         else {
                             this.map.setFloor({
-                                position: new GameVector2D(cursorX, cursorY)
+                                position: new GameVector2D(x, y)
                             });
                             if (Utils.randomInt(10) == 0) {
-                                const itemCursor = new GameVector2D(cursorX, cursorY);
-                                this.putRandomEntity({ cursor: itemCursor });
+                                this.putRandomEntity({ cursor: new GameVector2D(x, y) });
                             }
                         }
                     }
@@ -173,8 +169,8 @@ export class MapController {
     }
     putRoomAt(args) {
         const centerCursor = args.centerCursor;
-        const roomSizeWidth = 5 + Utils.randomInt(Options.visibleMapRegion);
-        const roomSizeHeight = 5 + Utils.randomInt(Options.visibleMapRegion);
+        const roomSizeWidth = 5 + Utils.randomInt(Options.roomSizeLimit);
+        const roomSizeHeight = 5 + Utils.randomInt(Options.roomSizeLimit);
         const startCursorX = centerCursor.x - Math.floor(roomSizeWidth * 0.5);
         const startCursorY = centerCursor.y - Math.floor(roomSizeHeight * 0.5);
         for (var y = 0; y < roomSizeHeight; y++) {

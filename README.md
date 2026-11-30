@@ -102,7 +102,7 @@ CompanyLogoState
 - `DecorControls` and the `SceneObjectCommand*` classes provide small command-based animations.
 - `Translator` reads strings from `localizedStrings.js` and selects the locale from the browser's preferred languages.
 
-The visible map region is 9×9 tiles. The main loop is capped at roughly 60 FPS in `build/main.js`.
+The visible map area is derived from the camera frustum's intersection with the ground plane, so generated and rendered tiles follow the camera position and viewport. The main loop is capped at roughly 60 FPS in `build/main.js`.
 
 ## Assets and naming
 
@@ -132,7 +132,7 @@ The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those fi
 - The debug flag is read in `build/main.js` as `options.debugEnabled === "true"`. Pass options to `main(...)` if you need `Context` to print errors instead of showing alerts.
 - `InGameState` exposes itself as `document.__global_arctica_inGameState`; `fireApple()` and level state can be inspected from the browser console.
 - Localization keys are defined in `build/localizedStrings.js`.
-- Gameplay tuning values live in `build/inGameState.js` (`lastLevel`, `applesCount`) and `build/options.js` (`visibleMapRegion`).
+- Gameplay tuning values live in `build/inGameState.js` (`lastLevel`, `applesCount`) and `build/options.js` (`roomSizeLimit`).
 
 ## Known issues
 

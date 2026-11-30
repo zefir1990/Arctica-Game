@@ -20,6 +20,7 @@ export class InGameState {
         this.isMoveAnimationPlaying = false;
         this.mapController = new MapController();
         this.previousHeroPosition = new GameVector2D(0, 0);
+        this.previousVisionBounds = null;
         this.levelCount = 1;
         this.lastLevel = 100;
         this.applesCount = 20;
@@ -186,21 +187,24 @@ export class InGameState {
             isMovable: true,
             controls: new DecorControls(Names.Hero, new SceneObjectCommandIdle("idle", 0), this.context.sceneController, this.context.sceneController, this.context.sceneController)
         });
+        this.moveCamera();
         debugPrint(this.previousHeroPosition);
         this.previousHeroPosition = startHeroPosition;
         const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero);
         const heroPositionX = Math.floor(heroPosition.x);
         const heroPositionY = Math.floor(heroPosition.z);
         const centerCursor = new GameVector2D(heroPositionX, heroPositionY);
+        const bounds = this.context.sceneController.visibleTileBounds();
         this.mapController.generateRegion({
-            centerCursor: centerCursor,
+            bounds,
             onlyFloor: true,
             overwrite: false
         });
         this.mapController.putTeleportRandomly({
             startCursor: centerCursor
         });
-        this.adaptMap();
+        this.previousVisionBounds = bounds;
+        this.adaptMap(bounds);
         this.addFireButton();
         this.preCacheApple();
         this.addHud();
@@ -245,6 +249,7 @@ export class InGameState {
         this.moveProjectile();
         this.moveLight();
         this.moveCamera();
+        this.updateVisibleRegion();
         this.updateHud();
         this.inputController.step();
         const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero);
@@ -255,8 +260,6 @@ export class InGameState {
         const previousHeroY = Math.floor(this.previousHeroPosition.y);
         if (heroPositionX != previousHeroX ||
             heroPositionY != previousHeroY) {
-            this.generateRegionIfNeeded();
-            this.adaptMap();
             this.previousHeroPosition = new GameVector2D(heroPositionX, heroPositionY);
             if (this.checkTeleportEnter()) {
                 return;
@@ -296,26 +299,32 @@ export class InGameState {
         }
         return false;
     }
-    generateRegionIfNeeded() {
-        const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero);
-        const heroPositionX = Math.floor(heroPosition.x);
-        const heroPositionY = Math.floor(heroPosition.z);
-        const centerCursor = new GameVector2D(heroPositionX, heroPositionY);
-        debugPrint(`Coordinates: ${heroPositionX} ${heroPositionY}`);
+    updateVisibleRegion() {
+        const bounds = this.context.sceneController.visibleTileBounds();
+        if (this.visionBoundsEqual(bounds, this.previousVisionBounds)) {
+            return;
+        }
+        this.previousVisionBounds = bounds;
         this.mapController.generateRegion({
-            centerCursor: centerCursor,
+            bounds,
             onlyFloor: false,
             overwrite: false,
             roomFrequency: 400
         });
+        this.adaptMap(bounds);
     }
-    adaptMap() {
-        const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero);
-        const heroPositionX = Math.floor(heroPosition.x);
-        const heroPositionY = Math.floor(heroPosition.z);
-        const centerCursor = new GameVector2D(heroPositionX, heroPositionY);
+    visionBoundsEqual(firstBounds, secondBounds) {
+        if (firstBounds == null || secondBounds == null) {
+            return false;
+        }
+        return firstBounds.minimumX == secondBounds.minimumX &&
+            firstBounds.maximumX == secondBounds.maximumX &&
+            firstBounds.minimumY == secondBounds.minimumY &&
+            firstBounds.maximumY == secondBounds.maximumY;
+    }
+    adaptMap(bounds = this.context.sceneController.visibleTileBounds()) {
         this.mapAdapter.adaptRegion({
-            centerCursor: centerCursor,
+            bounds,
             map: this.mapController.map
         });
     }

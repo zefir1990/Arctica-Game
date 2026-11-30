@@ -130,6 +130,51 @@ export class SceneController {
         debugPrint("windowHeight: " + window.innerHeight);
         return window.innerHeight;
     }
+    visibleTileBounds() {
+        this.camera.updateMatrixWorld();
+        const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        const raycaster = new THREE.Raycaster();
+        const viewCorners = [
+            new THREE.Vector2(-1, -1),
+            new THREE.Vector2(1, -1),
+            new THREE.Vector2(-1, 1),
+            new THREE.Vector2(1, 1)
+        ];
+        const groundPoints = [];
+        viewCorners.forEach((viewCorner) => {
+            raycaster.setFromCamera(viewCorner, this.camera);
+            const groundPoint = new THREE.Vector3();
+            if (raycaster.ray.intersectPlane(groundPlane, groundPoint) != null) {
+                groundPoints.push(groundPoint);
+            }
+        });
+        if (groundPoints.length == 0) {
+            return this.defaultTileBounds();
+        }
+        return this.tileBoundsFromGroundPoints(groundPoints);
+    }
+    defaultTileBounds() {
+        const centerX = Math.floor(this.camera.position.x);
+        const centerY = Math.floor(this.camera.position.z);
+        const radius = SceneController.defaultVisionRadius;
+        return {
+            minimumX: centerX - radius,
+            maximumX: centerX + radius,
+            minimumY: centerY - radius,
+            maximumY: centerY + radius
+        };
+    }
+    tileBoundsFromGroundPoints(groundPoints) {
+        const worldXs = groundPoints.map((groundPoint) => groundPoint.x);
+        const worldZs = groundPoints.map((groundPoint) => groundPoint.z);
+        const margin = SceneController.visionMargin;
+        return {
+            minimumX: Math.floor(Math.min(...worldXs) - margin + 0.5),
+            maximumX: Math.floor(Math.max(...worldXs) + margin + 0.5),
+            minimumY: Math.floor(Math.min(...worldZs) - margin + 0.5),
+            maximumY: Math.floor(Math.max(...worldZs) + margin + 0.5)
+        };
+    }
     physicControllerRequireApplyPosition(objectName, _, position) {
         this.sceneObject(objectName).threeObject.position.x = position.x;
         this.sceneObject(objectName).threeObject.position.y = position.y;
@@ -981,3 +1026,5 @@ SceneController.itemSize = 1;
 SceneController.carSize = 1;
 SceneController.roadSegmentSize = 2;
 SceneController.skyboxPositionDiff = 0.5;
+SceneController.visionMargin = 1;
+SceneController.defaultVisionRadius = 4;
