@@ -309,7 +309,12 @@ export class SceneController {
         }
         this.light = new THREE.PointLight(0xffffff, 4, 10);
         this.light.position.set(0, 3, 0);
-        this.light.shadow.bias = -0.02;
+        this.light.shadow.bias = -0.001;
+        this.light.shadow.normalBias = 0.02;
+        this.light.shadow.mapSize.set(1024, 1024);
+        this.light.shadow.camera.near = 0.01;
+        this.light.shadow.camera.far = 10;
+        this.light.shadow.camera.updateProjectionMatrix();
         if (this.shadowsEnabled) {
             this.light.castShadow = true;
         }
