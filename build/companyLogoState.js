@@ -19,7 +19,7 @@ export class CompanyLogoState extends State {
             this.context.transitionTo(mainMenuState);
         }
         else if (companyLogoLoaded == true) {
-            Utils.showHtmlElement({ name: "companyLogoContainer" });
+            Utils.showHtmlFlexElement({ name: "companyLogoContainer" });
         }
     }
 }

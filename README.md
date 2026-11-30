@@ -61,6 +61,7 @@ Arctica-Game/
 ├── index.html                  Entry point, import map, DOM overlays
 ├── style.css                   Page, HUD, splash, and GUI styles
 ├── GameCover.jpg               Fullscreen main menu cover
+├── CompanyLogo.jpg             Company splash logo
 ├── assets/                     Models, textures, skyboxes, credits
 │   ├── *.model.glb             Game models
 │   ├── *.texture.jpg           Texture atlases and UI images
@@ -116,10 +117,8 @@ Model and texture stems are referenced from code; the suffix and extension are a
 Current skyboxes:
 
 - `com.demensdeum.arctic.black`
-- `com.demensdeum.masonry.black`
-- `com.demensdeum.masonry.dark`
 
-The main menu shows the root-level `GameCover.jpg` fullscreen and does not use a skybox.
+The company splash shows the root-level `CompanyLogo.jpg` with `object-fit: contain`, so it keeps its aspect ratio. The main menu shows the root-level `GameCover.jpg` fullscreen and does not use a skybox.
 
 The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those files: compressed GLB assets require the decoder.
 
@@ -134,7 +133,6 @@ The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those fi
 
 ## Known issues
 
-- `index.html` references `com.demensdeum.gui.build.button.texture.svg` and `com.demensdeum.gui.order.button.texture.svg`, but only the build button exists as `.jpg`. The order button image is missing.
 - `InGameState` passes `com.demensdeum.failback.texture.png` to `addBoxAt`, while `addBoxAt` appends `.texture.jpg`. The default `com.demensdeum.failback` texture is the one actually used.
 - The version label in `index.html` contains a `<Version>` placeholder.
 
