@@ -23,7 +23,9 @@
 </head>
 <body>
   <div class="companyLogoContainer">
-    <img class="companyLogo" onload="document.global_gameplay_companyLogoLoaded = true" onmousedown="if (event.preventDefault) event.preventDefault()" src="./CompanyLogo.jpg"/>
+    <a class="companyLogoLink" href="https://zefir1990.space" target="_blank" rel="noopener noreferrer" aria-label="Zefir">
+      <img class="companyLogo" onload="document.global_gameplay_companyLogoLoaded = true" onmousedown="if (event.preventDefault) event.preventDefault()" src="./CompanyLogo.jpg"/>
+    </a>
   </div>
   <div id="css-canvas-top" onmousedown="if (event.preventDefault) event.preventDefault()" style="pointer-events: none;"></div>
   <canvas class = "webgl"></canvas>

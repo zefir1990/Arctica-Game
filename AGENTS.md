@@ -27,7 +27,7 @@ There is no automated test suite. After changes, verify the game in a browser an
 Useful checks:
 
 - The canvas fills the viewport and updates on window resize and orientation change.
-- The company splash renders `CompanyLogo.jpg` centered with its aspect ratio preserved.
+- The company splash renders `CompanyLogo.jpg` centered with its aspect ratio preserved; tapping or clicking it opens `https://zefir1990.space` in a new tab.
 - The main menu renders `GameCover.jpg` fullscreen, has no buttons, and starts the game automatically after 6 seconds.
 - The cover image keeps filling the viewport after window resize and orientation change.
 - Mouse drag shows the joystick and moves the bear.
@@ -81,7 +81,7 @@ Assets are resolved through `build/paths.js`:
 | Skybox face | `<name>.skybox.<face>.texture.jpg` |
 | Skybox environment | `<name>.skybox.environment.hdr` |
 
-The company splash shows the root-level `CompanyLogo.jpg` in a fullscreen flex container with `object-fit: contain`. The main menu shows the root-level `GameCover.jpg` in a fullscreen `.gameCover` image with `object-fit: cover`. The main menu has no skybox. In-game skyboxes still use their six face textures.
+The company splash shows the root-level `CompanyLogo.jpg` in a fullscreen flex container with `object-fit: contain`; the image is wrapped in a link to `https://zefir1990.space`. The main menu shows the root-level `GameCover.jpg` in a fullscreen `.gameCover` image with `object-fit: cover`. The main menu has no skybox. In-game skyboxes still use their six face textures.
 
 Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB assets require it.
 
