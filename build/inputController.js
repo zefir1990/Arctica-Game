@@ -6,6 +6,10 @@ export class InputController {
     constructor(canvas, delegate) {
         this.isPressed = false;
         this.pointerId = null;
+        this.lastPressTime = 0;
+        this.lastPressX = 0;
+        this.lastPressY = 0;
+        this.lastPressPointerType = null;
         this.canvas = canvas;
         this.delegate = delegate;
         this.joystick = new VirtualJoystick(180);
@@ -31,10 +35,26 @@ export class InputController {
         if (this.isUserInterfaceTarget(event.target)) {
             return;
         }
+        this.detectDoublePress(event);
         event.preventDefault();
         this.isPressed = true;
         this.pointerId = event.pointerId;
         this.joystick.showAt(event.clientX, event.clientY);
+    }
+    detectDoublePress(event) {
+        const currentTime = Date.now();
+        const isSamePointerType = event.pointerType == this.lastPressPointerType;
+        const isWithinDelay = currentTime - this.lastPressTime <= InputController.doublePressMaxDelayMilliseconds;
+        const isWithinDistance = Math.hypot(event.clientX - this.lastPressX, event.clientY - this.lastPressY) <= InputController.doublePressMaxDistancePixels;
+        if (isSamePointerType && isWithinDelay && isWithinDistance) {
+            this.lastPressTime = 0;
+            this.delegate.inputControllerDidRequestFire(this);
+            return;
+        }
+        this.lastPressTime = currentTime;
+        this.lastPressX = event.clientX;
+        this.lastPressY = event.clientY;
+        this.lastPressPointerType = event.pointerType;
     }
     onPointerMove(event) {
         if (this.isPressed == false || event.pointerId != this.pointerId) {
@@ -74,3 +94,5 @@ export class InputController {
         }
     }
 }
+InputController.doublePressMaxDelayMilliseconds = 400;
+InputController.doublePressMaxDistancePixels = 30;

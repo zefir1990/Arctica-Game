@@ -354,6 +354,9 @@ export class InGameState {
             map: this.mapController.map
         });
     }
+    inputControllerDidRequestFire(_) {
+        this.fireApple();
+    }
     inputControllerDidReceive(_, inputEvent) {
         if (inputEvent instanceof GameInputMouseEvent) {
             const inputDiffX = inputEvent.value.x;

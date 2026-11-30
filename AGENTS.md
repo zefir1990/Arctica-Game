@@ -30,6 +30,7 @@ Useful checks:
 - The main menu renders the cover skybox and PLAY button.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
+- Double click (mouse) and double tap (touch) fire an apple.
 - The bear cannot pass through walls, sharks, or unknown tiles.
 - The point light never enters walls, the bear, or other objects.
 - Shadows remain visible near walls.
@@ -50,7 +51,7 @@ Key modules:
 - `build/mapController.js` owns the logical tile grid and procedural generation.
 - `build/mapAdapter.js` mirrors visible map tiles and entities into the 3D scene.
 - `build/inputController.js` handles mouse and touch input.
-- `build/virtualJoystick.js` renders the touch-only virtual joystick.
+- `build/virtualJoystick.js` renders the virtual joystick.
 - `build/inGameState.js` contains gameplay rules, movement, lighting, and level transitions.
 - `build/paths.js` defines asset naming and extensions.
 
@@ -91,7 +92,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. The apple mode
 - Collision uses the hero footprint with `InGameState.heroCollisionHalfSize`.
 - Map generation never overwrites existing tiles, so rendered walls, apples, sharks, and teleports stay in sync with collision and pickup state.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
-- iOS touch zoom and double-tap gestures are intentionally disabled.
+- iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press fires apples.
 
 ## Git And Deployment
 
