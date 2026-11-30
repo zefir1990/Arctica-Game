@@ -27,8 +27,8 @@ There is no automated test suite. After changes, verify the game in a browser an
 Useful checks:
 
 - The canvas fills the viewport and updates on window resize and orientation change.
-- The main menu renders the white cover skybox with a circular image, has no buttons, and starts the game automatically after 6 seconds.
-- The circular cover stays fully visible after window resize and orientation change.
+- The main menu renders `GameCover.jpg` fullscreen, has no buttons, and starts the game automatically after 6 seconds.
+- The cover image keeps filling the viewport after window resize and orientation change.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
 - Double click (mouse) and double tap (touch) throw a snowball.
@@ -78,7 +78,7 @@ Assets are resolved through `build/paths.js`:
 | Skybox face | `<name>.skybox.<face>.texture.jpg` |
 | Skybox environment | `<name>.skybox.environment.hdr` |
 
-The main menu uses `SceneController.setCoverSkybox` with `com.demensdeum.game.cover`. Every cube face is pure white, and the front face shows the cover artwork cropped to fill a centered circle, with white corners. The circle radius adapts to the viewport aspect so it stays round and fully visible in portrait and landscape. In-game skyboxes still use their six face textures.
+The main menu shows the root-level `GameCover.jpg` in a fullscreen `.gameCover` image with `object-fit: cover`. It has no skybox. In-game skyboxes still use their six face textures.
 
 Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB assets require it.
 
@@ -94,7 +94,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB
 - Map generation never overwrites existing tiles, so rendered walls, sharks, and teleports stay in sync with collision state.
 - Completing level 100 restarts the game at level 1; there is no end video.
 - Snowballs are unlimited, and each shark hit removes the shark with a 25 percent chance.
-- The main menu has no play button and starts `InGameState` on its own timeout.
+- The main menu has no skybox and no play button; it shows `GameCover.jpg` fullscreen and starts `InGameState` on its own timeout.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
 - iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press throws snowballs.
 

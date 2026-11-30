@@ -8,9 +8,14 @@ export class MainMenuState {
         this.context = context;
     }
     initialize() {
-        this.context.sceneController.setCoverSkybox({
-            name: "com.demensdeum.game.cover"
-        });
+        this.context.sceneController.removeSkybox();
+        this.setGameCoverVisible(true);
+    }
+    setGameCoverVisible(isVisible) {
+        const gameCover = document.querySelector(".gameCover");
+        if (gameCover) {
+            gameCover.style.display = isVisible ? "block" : "none";
+        }
     }
     step() {
         const diffMilliseconds = Math.abs((new Date().getTime() - this.startDate.getTime()));
@@ -19,6 +24,7 @@ export class MainMenuState {
         }
     }
     startGame() {
+        this.setGameCoverVisible(false);
         this.context.sceneController.removeAllSceneObjectsExceptCamera();
         const canvas = this.context.canvas;
         if (canvas) {

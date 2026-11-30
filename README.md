@@ -22,7 +22,7 @@ Throw snowballs at sharks and find the teleporter to descend through 100 levels.
 | Attack button | Throw a snowball |
 | Double tap / double click | Throw a snowball |
 
-The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay. The cover screen has no buttons; the game starts automatically after 6 seconds.
+The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay. The cover screen shows `GameCover.jpg` fullscreen with no buttons; the game starts automatically after 6 seconds.
 
 ## Tech stack
 
@@ -60,6 +60,7 @@ A WebGL-capable browser is required.
 Arctica-Game/
 ├── index.html                  Entry point, import map, DOM overlays
 ├── style.css                   Page, HUD, splash, and GUI styles
+├── GameCover.jpg               Fullscreen main menu cover
 ├── assets/                     Models, textures, skyboxes, credits
 │   ├── *.model.glb             Game models
 │   ├── *.texture.jpg           Texture atlases and UI images
@@ -114,10 +115,11 @@ Model and texture stems are referenced from code; the suffix and extension are a
 
 Current skyboxes:
 
-- `com.demensdeum.game.cover`
 - `com.demensdeum.arctic.black`
 - `com.demensdeum.masonry.black`
 - `com.demensdeum.masonry.dark`
+
+The main menu shows the root-level `GameCover.jpg` fullscreen and does not use a skybox.
 
 The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those files: compressed GLB assets require the decoder.
 
