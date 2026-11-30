@@ -32,7 +32,7 @@ export class MainMenuState {
             },
             position: GameVector3.zeroBut({
                 x: 0,
-                y: -0.3,
+                y: -0.6,
                 z: -5
             }),
             rotation: new GameVector3(0, 0, 0),
