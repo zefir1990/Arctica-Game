@@ -32,7 +32,7 @@ Useful checks:
 - The cover image keeps filling the viewport after window resize and orientation change.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
-- Double click (mouse) and double tap (touch) fire an apple.
+- Double click (mouse) and double tap (touch) fire an apple, then a snowball once apples run out.
 - Background music starts automatically or on the first pointer or key press, and loops without stopping.
 - The bear cannot pass through walls, sharks, or unknown tiles.
 - The point light never enters walls, the bear, or other objects.
@@ -96,7 +96,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB
 - Collision uses the hero footprint with `InGameState.heroCollisionHalfSize`.
 - Map generation never overwrites existing tiles, so rendered walls, apples, sharks, and teleports stay in sync with collision and pickup state.
 - Completing level 100 restarts the game at level 1; there is no end video.
-- Apples are ammunition: each shot consumes one apple, and an apple hit removes the shark.
+- Apples are ammunition: each shot consumes one apple, and an apple hit removes the shark. At zero apples the bear fires unlimited snowballs, and each snowball hit removes the shark with a 25 percent chance.
 - The main menu has no skybox and no play button; it shows `GameCover.jpg` fullscreen and starts `InGameState` on its own timeout.
 - `music.mp3` loops forever through every state and starts on the first user gesture when autoplay is blocked.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
