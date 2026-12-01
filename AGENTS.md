@@ -32,6 +32,7 @@ Useful checks:
 - The cover image keeps filling the viewport after window resize and orientation change.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
+- The bear turns toward the joystick direction gradually and walks along its current facing, so sideways drags arc the bear instead of strafing.
 - Double click (mouse) and double tap (touch) fire an apple, then a snowball once apples run out.
 - Background music starts automatically or on the first pointer or key press, and loops without stopping.
 - The bear cannot pass through walls, sharks, or unknown tiles.

@@ -21,6 +21,7 @@ export class InGameState {
         this.mapController = new MapController();
         this.previousHeroPosition = new GameVector2D(0, 0);
         this.previousVisionBounds = null;
+        this.heroHeading = InGameState.initialHeroHeading;
         this.levelCount = 1;
         this.lastLevel = 100;
         this.applesCount = InGameState.initialApplesCount;
@@ -222,6 +223,7 @@ export class InGameState {
         });
         this.previousVisionBounds = bounds;
         this.adaptMap(bounds);
+        this.heroHeading = InGameState.initialHeroHeading;
         this.addFireButton();
         this.preCacheApple();
         this.preCacheSnowball();
@@ -384,43 +386,10 @@ export class InGameState {
             const inputDiffX = inputEvent.value.x;
             const inputDiffY = inputEvent.value.y;
             if (inputEvent.name == GameInputMouseEventNames.MouseMove) {
-                const diffX = inputDiffX * InGameState.heroMaximumSpeed;
-                const diffY = inputDiffY * InGameState.heroMaximumSpeed;
-                const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
-                const targetPosition = heroPosition.clone();
-                const horizontalPosition = targetPosition.clone();
-                horizontalPosition.x += diffX;
-                if (this.canOccupyPosition(horizontalPosition)) {
-                    targetPosition.x = horizontalPosition.x;
-                }
-                const verticalPosition = targetPosition.clone();
-                verticalPosition.z += diffY;
-                if (this.canOccupyPosition(verticalPosition)) {
-                    targetPosition.z = verticalPosition.z;
-                }
-                const movedX = targetPosition.x - heroPosition.x;
-                const movedZ = targetPosition.z - heroPosition.z;
-                if (movedX != 0 || movedZ != 0) {
-                    if (this.isMoveAnimationPlaying == false) {
-                        // this.context.sceneController.objectPlayAnimation(
-                        //     {
-                        //         name: Names.Hero,
-                        //         animationName: "walk"
-                        //     }
-                        // )
-                    }
-                    this.context.sceneController.moveObject({
-                        name: Names.Hero,
-                        position: targetPosition
-                    });
-                }
-                if (inputDiffX != 0 || inputDiffY != 0) {
-                    const rotationY = Math.atan2(inputDiffX, inputDiffY);
-                    this.context.sceneController.rotateObject({
-                        name: Names.Hero,
-                        rotation: new GameVector3(0, Utils.degreesToRadians(180) + rotationY, 0)
-                    });
-                }
+                this.moveHero({
+                    directionX: inputDiffX,
+                    directionY: inputDiffY
+                });
             }
             else if (inputEvent.name == GameInputMouseEventNames.MouseUp) {
                 this.isMoveAnimationPlaying = false;
@@ -432,6 +401,64 @@ export class InGameState {
                 // )
             }
         }
+    }
+    moveHero(args) {
+        const joystickMagnitude = Math.min(1, Math.hypot(args.directionX, args.directionY));
+        if (joystickMagnitude > 0) {
+            this.turnHero({
+                directionX: args.directionX,
+                directionY: args.directionY,
+                magnitude: joystickMagnitude
+            });
+            this.applyHeroRotation();
+        }
+        const stepLength = InGameState.heroMaximumSpeed * joystickMagnitude;
+        const diffX = Math.sin(this.heroHeading) * stepLength;
+        const diffY = Math.cos(this.heroHeading) * stepLength;
+        const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
+        const targetPosition = heroPosition.clone();
+        const horizontalPosition = targetPosition.clone();
+        horizontalPosition.x += diffX;
+        if (this.canOccupyPosition(horizontalPosition)) {
+            targetPosition.x = horizontalPosition.x;
+        }
+        const verticalPosition = targetPosition.clone();
+        verticalPosition.z += diffY;
+        if (this.canOccupyPosition(verticalPosition)) {
+            targetPosition.z = verticalPosition.z;
+        }
+        const movedX = targetPosition.x - heroPosition.x;
+        const movedZ = targetPosition.z - heroPosition.z;
+        if (movedX != 0 || movedZ != 0) {
+            if (this.isMoveAnimationPlaying == false) {
+                // this.context.sceneController.objectPlayAnimation(
+                //     {
+                //         name: Names.Hero,
+                //         animationName: "walk"
+                //     }
+                // )
+            }
+            this.context.sceneController.moveObject({
+                name: Names.Hero,
+                position: targetPosition
+            });
+        }
+    }
+    turnHero(args) {
+        const targetHeading = Math.atan2(args.directionX, args.directionY);
+        const headingDifference = this.normalizedAngle(targetHeading - this.heroHeading);
+        const maximumTurn = InGameState.heroMaximumTurnPerStep * args.magnitude;
+        const turn = Math.max(-maximumTurn, Math.min(maximumTurn, headingDifference));
+        this.heroHeading = this.normalizedAngle(this.heroHeading + turn);
+    }
+    normalizedAngle(radians) {
+        return Math.atan2(Math.sin(radians), Math.cos(radians));
+    }
+    applyHeroRotation() {
+        this.context.sceneController.rotateObject({
+            name: Names.Hero,
+            rotation: new GameVector3(0, Utils.degreesToRadians(180) + this.heroHeading, 0)
+        });
     }
     canOccupyPosition(position) {
         return this.mapController.isAreaWalkable({
@@ -448,6 +475,8 @@ InGameState.snowballMaximumDistance = 4;
 InGameState.snowballSharkRemoveProbability = 0.25;
 InGameState.heroCollisionHalfSize = 0.2;
 InGameState.heroMaximumSpeed = 0.02;
+InGameState.heroMaximumTurnPerStep = Utils.degreesToRadians(4);
+InGameState.initialHeroHeading = Math.PI;
 InGameState.lightHeight = 1.1;
 InGameState.maximumLightOffset = 0.5;
 InGameState.lightOffsetStep = 0.01;
