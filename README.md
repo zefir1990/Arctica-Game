@@ -26,7 +26,7 @@ Collect apples, use them as projectiles against sharks, and find the teleporter 
 | Attack button | Fire an apple, or a snowball when apples run out |
 | Double tap / double click | Fire an apple, or a snowball when apples run out |
 
-The joystick direction sets the bear's target heading. The bear turns toward it by a limited angle each step and walks along its current facing, so dragging sideways arcs the bear instead of strafing. It moves faster and turns quicker the farther the joystick handle is dragged from the center, up to the maximum at the joystick edge. The attack button appears in the lower-left corner during gameplay. The cover screen shows `GameCover.jpg` fullscreen with no buttons; the game starts automatically after 6 seconds. Tap or click the Zefir logo during the company splash to open <https://zefir1990.space> in a new tab.
+The joystick direction sets the bear's target heading. The bear turns toward it by a limited angle each step and walks along its current facing, so dragging sideways arcs the bear instead of strafing. It moves faster and turns quicker the farther the joystick handle is dragged from the center, up to the maximum at the joystick edge. The attack button appears in the lower-left corner during gameplay. After the company splash the game starts immediately behind the `GameCover.jpg` curtain: the cover blocks input while the level loads behind it and disappears after 5 seconds regardless of load progress. Tap or click the Zefir logo during the company splash to open <https://zefir1990.space> in a new tab.
 
 ## Tech stack
 
@@ -64,7 +64,7 @@ A WebGL-capable browser is required.
 Arctica-Game/
 ├── index.html                  Entry point, import map, DOM overlays
 ├── style.css                   Page, HUD, splash, and GUI styles
-├── GameCover.jpg               Fullscreen main menu cover
+├── GameCover.jpg               Fullscreen loading curtain cover
 ├── CompanyLogo.jpg             Company splash logo
 ├── music.mp3                   Looping background music
 ├── assets/                     Models, textures, skyboxes, credits
@@ -91,13 +91,13 @@ The game is a small state machine driven by `Context`:
 
 ```text
 CompanyLogoState
-  → MainMenuState
   → InGameState
   ↺ level 1 after level 100
 ```
 
 - `Context` owns the canvas, renderer, scene controller, background music, translator, and current state.
 - `SceneController` wraps Three.js: renderers, camera, lights, models, animations, picking, and CSS3D objects.
+- `GameCover` shows the `GameCover.jpg` curtain for 5 seconds while `InGameState` loads the level behind it.
 - `MapController` stores the logical tile grid and generates regions, rooms, sharks, and teleport paths.
 - `MapAdapter` mirrors the logical grid into 3D scene objects and removes tiles outside the visible region.
 - `SimplePhysicsController` performs raycast-based collision checks for movable objects.
@@ -123,7 +123,7 @@ Current skyboxes:
 
 - `space.demensdeum.arctic.black`
 
-The company splash shows the root-level `CompanyLogo.jpg` with `object-fit: contain`, so it keeps its aspect ratio. The main menu shows the root-level `GameCover.jpg` fullscreen and does not use a skybox.
+The company splash shows the root-level `CompanyLogo.jpg` with `object-fit: contain`, so it keeps its aspect ratio. The game then starts behind the root-level `GameCover.jpg` curtain, which is shown fullscreen over the WebGL canvas while the level assets load.
 
 The Draco decoder lives at `build/three/examples/jsm/libs/draco/`. Keep those files: compressed GLB assets require the decoder.
 

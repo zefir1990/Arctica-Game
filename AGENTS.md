@@ -28,8 +28,8 @@ Useful checks:
 
 - The canvas fills the viewport and updates on window resize and orientation change.
 - The company splash renders `CompanyLogo.jpg` centered with its aspect ratio preserved; tapping or clicking it opens `https://zefir1990.space` in a new tab.
-- The main menu renders `GameCover.jpg` fullscreen, has no buttons, and starts the game automatically after 6 seconds.
-- The cover image keeps filling the viewport after window resize and orientation change.
+- The game starts right after the company splash and shows `GameCover.jpg` over the WebGL canvas while the level loads.
+- The cover blocks input, keeps filling the viewport after window resize and orientation change, and disappears after 5 seconds.
 - Mouse drag shows the joystick and moves the bear.
 - Touch drag shows the joystick and moves the bear.
 - The bear turns toward the joystick direction gradually and walks along its current facing, so sideways drags arc the bear instead of strafing.
@@ -44,7 +44,7 @@ Useful checks:
 The game uses a small state machine:
 
 ```text
-CompanyLogoState -> MainMenuState -> InGameState -> InGameState restarts at level 1 after level 100
+CompanyLogoState -> InGameState -> InGameState restarts at level 1 after level 100
 ```
 
 Key modules:
@@ -53,6 +53,7 @@ Key modules:
 - `build/context.js` owns the canvas, scene controller, background music, translator, and current state.
 - `build/backgroundMusic.js` loops `music.mp3` and resumes playback on the first pointer or key press if autoplay is blocked.
 - `build/sceneController.js` wraps Three.js renderers, models, lighting, shadows, CSS3D overlays, and camera-based visible tile bounds.
+- `build/gameCover.js` shows the `GameCover.jpg` curtain for 5 seconds.
 - `build/mapController.js` owns the logical tile grid and procedural generation.
 - `build/mapAdapter.js` mirrors visible map tiles and entities into the 3D scene.
 - `build/inputController.js` handles mouse and touch input.
@@ -82,7 +83,7 @@ Assets are resolved through `build/paths.js`:
 | Skybox face | `<name>.skybox.<face>.texture.jpg` |
 | Skybox environment | `<name>.skybox.environment.hdr` |
 
-The company splash shows the root-level `CompanyLogo.jpg` in a fullscreen flex container with `object-fit: contain`; the image is wrapped in a link to `https://zefir1990.space`. The main menu shows the root-level `GameCover.jpg` in a fullscreen `.gameCover` image with `object-fit: cover`. The main menu has no skybox. In-game skyboxes still use their six face textures.
+The company splash shows the root-level `CompanyLogo.jpg` in a fullscreen flex container with `object-fit: contain`; the image is wrapped in a link to `https://zefir1990.space`. The game then starts behind the root-level `GameCover.jpg` in a fullscreen `.gameCover` image with `object-fit: cover` while the level assets load.
 
 Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB assets require it.
 
@@ -99,7 +100,7 @@ Keep the Draco decoder at `build/three/examples/jsm/libs/draco/`. Compressed GLB
 - Completing level 100 restarts the game at level 1; there is no end video.
 - Apples are ammunition: each shot consumes one apple, and an apple hit removes the shark. At zero apples the bear fires unlimited snowballs, and each snowball hit removes the shark with a 25 percent chance.
 - `SceneController` reuses one `GLTFLoader` and one `DRACOLoader`; never create a loader per model, because each Draco decoder allocates a WASM instance and exhausts memory.
-- The main menu has no skybox and no play button; it shows `GameCover.jpg` fullscreen and starts `InGameState` on its own timeout.
+- The game starts immediately after the company splash; `GameCover.jpg` covers the WebGL canvas, blocks input, and hides after 5 seconds regardless of load progress.
 - `music.mp3` loops forever through every state and starts on the first user gesture when autoplay is blocked.
 - `index.html` redirects HTTP to HTTPS except on localhost and 127.0.0.1.
 - iOS pinch zoom and native double-tap zoom are intentionally disabled; the game's own double press fires apples.

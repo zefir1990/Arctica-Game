@@ -1,4 +1,4 @@
-import { MainMenuState } from "./mainMenuState.js";
+import { InGameState } from "./inGameState.js";
 import { State } from "./state.js";
 import { Utils } from "./utils.js";
 export class CompanyLogoState extends State {
@@ -15,8 +15,8 @@ export class CompanyLogoState extends State {
         const diffMilliseconds = Math.abs((new Date().getTime() - this.startDate.getTime()));
         if (diffMilliseconds > this.switchMillisecondsTimeout) {
             Utils.hideHtmlElement({ name: "companyLogoContainer" });
-            const mainMenuState = new MainMenuState("MainMenuState", this.context);
-            this.context.transitionTo(mainMenuState);
+            const inGameState = new InGameState("InGameState", this.context.canvas, this.context);
+            this.context.transitionTo(inGameState);
         }
         else if (companyLogoLoaded == true) {
             Utils.showHtmlFlexElement({ name: "companyLogoContainer" });

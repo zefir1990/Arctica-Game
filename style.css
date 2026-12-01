@@ -34,10 +34,10 @@ body {
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    pointer-events: none;
+    pointer-events: auto;
     -webkit-user-select: none;
     user-select: none;
-    z-index: 2;
+    z-index: 10001;
 }
 
 #css-canvas-bottom {

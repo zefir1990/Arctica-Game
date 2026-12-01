@@ -12,6 +12,7 @@ import { MapAdapter } from "./mapAdapter.js";
 import { GameVector2D } from "./gameVector2D.js";
 import { GameMapTileEntity } from "./gameMapTileEntity.js";
 import { Paths } from "./paths.js";
+import { GameCover } from "./gameCover.js";
 //import { float } from "./types.js"
 export class InGameState {
     constructor(name, canvas, context) {
@@ -30,10 +31,12 @@ export class InGameState {
         this.canvas = canvas;
         this.inputController = new InputController(this.canvas, this);
         this.mapAdapter = new MapAdapter(context);
+        this.gameCover = new GameCover(InGameState.gameCoverVisibleMilliseconds);
     }
     initialize() {
         // @ts-ignore
         document.__global_arctica_inGameState = this;
+        this.gameCover.show();
         debugPrint("InGameState initialized");
         debugPrint(this.context);
         debugPrint(this.canvas);
@@ -299,7 +302,14 @@ export class InGameState {
             rotation: new GameVector3(Utils.degreesToRadians(-65), 0, 0)
         });
     }
+    updateGameCover() {
+        if (!this.gameCover.shouldHide()) {
+            return;
+        }
+        this.gameCover.hide();
+    }
     step() {
+        this.updateGameCover();
         this.moveProjectile();
         this.moveLight();
         this.moveCamera();
@@ -481,3 +491,4 @@ InGameState.lightHeight = 1.1;
 InGameState.maximumLightOffset = 0.5;
 InGameState.lightOffsetStep = 0.01;
 InGameState.lightClearance = 0.05;
+InGameState.gameCoverVisibleMilliseconds = 5000;
