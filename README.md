@@ -26,7 +26,7 @@ Collect apples, use them as projectiles against sharks, and find the teleporter 
 | Attack button | Fire an apple, or a snowball when apples run out |
 | Double tap / double click | Fire an apple, or a snowball when apples run out |
 
-The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay. The cover screen shows `GameCover.jpg` fullscreen with no buttons; the game starts automatically after 6 seconds. Tap or click the Zefir logo during the company splash to open <https://zefir1990.space> in a new tab.
+The bear moves faster the farther the joystick handle is dragged from the center, up to the maximum speed at the joystick edge. The bear faces the direction of movement. The attack button appears in the lower-left corner during gameplay. The cover screen shows `GameCover.jpg` fullscreen with no buttons; the game starts automatically after 6 seconds. Tap or click the Zefir logo during the company splash to open <https://zefir1990.space> in a new tab.
 
 ## Tech stack
 

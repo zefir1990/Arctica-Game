@@ -384,9 +384,8 @@ export class InGameState {
             const inputDiffX = inputEvent.value.x;
             const inputDiffY = inputEvent.value.y;
             if (inputEvent.name == GameInputMouseEventNames.MouseMove) {
-                const speedLimit = 0.02;
-                const diffX = Math.max(-speedLimit, Math.min(speedLimit, inputDiffX));
-                const diffY = Math.max(-speedLimit, Math.min(speedLimit, inputDiffY));
+                const diffX = inputDiffX * InGameState.heroMaximumSpeed;
+                const diffY = inputDiffY * InGameState.heroMaximumSpeed;
                 const heroPosition = this.context.sceneController.sceneObjectPosition(Names.Hero).clone();
                 const targetPosition = heroPosition.clone();
                 const horizontalPosition = targetPosition.clone();
@@ -448,6 +447,7 @@ InGameState.snowballHeight = 0.25;
 InGameState.snowballMaximumDistance = 4;
 InGameState.snowballSharkRemoveProbability = 0.25;
 InGameState.heroCollisionHalfSize = 0.2;
+InGameState.heroMaximumSpeed = 0.02;
 InGameState.lightHeight = 1.1;
 InGameState.maximumLightOffset = 0.5;
 InGameState.lightOffsetStep = 0.01;
